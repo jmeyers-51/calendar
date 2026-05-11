@@ -579,6 +579,30 @@
 
   .hidden { display: none !important; }
 
+  /* WINDOW SELECTOR BUTTONS */
+  .win-btn {
+    font-family: 'Barlow Condensed';
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .win-btn.active {
+    background: var(--accent2);
+    color: var(--bg);
+  }
+  .win-btn:hover:not(.active) {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
   /* Past day dimming */
   .month-cell.past { opacity: 0.35; }
 </style>
@@ -655,6 +679,7 @@
           <button class="win-btn" onclick="setWindow(12)" id="win-24">24HR</button>
           <button class="win-btn" onclick="setWindow(18)" id="win-36">36HR</button>
           <button class="win-btn" onclick="setWindow(24)" id="win-48">48HR</button>
+          <button class="win-btn" onclick="setWindow(36)" id="win-72">72HR</button>
         </div>
       </div>
       <div style="display:flex;margin-bottom:6px;align-items:flex-end;">
@@ -701,6 +726,8 @@
 // Format: scheduleData[monthIndex][day] = [{ name, start, end, shiftType, note }]
 // monthIndex: 0=May,1=Jun,2=Jul,3=Aug,4=Sep,5=Oct,6=Nov,7=Dec
 // Times as decimal hours (e.g. 6.0 = 6am, 18.0 = 6pm, 30.0 = 6am next day)
+
+let currentWindow = 6; // half-span in hours; 6 = 12hr total window (±6 around NOW)
 
 const MONTHS = ['May','June','July','August','September','October','November','December'];
 const MONTH_NUMS = [4,5,6,7,8,9,10,11]; // 0-indexed month numbers (May=4)
@@ -1054,6 +1081,18 @@ function setView(v) {
 }
 
 // =============================================
+// WINDOW SELECTOR
+// =============================================
+function setWindow(halfSpan) {
+  currentWindow = halfSpan;
+  const map = { 6: 'win-12', 12: 'win-24', 18: 'win-36', 24: 'win-48', 36: 'win-72' };
+  document.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById(map[halfSpan]);
+  if (target) target.classList.add('active');
+  renderDay();
+}
+
+// =============================================
 // DAY VIEW
 // =============================================
 function nowDecimal() {
@@ -1116,7 +1155,7 @@ function renderDay() {
   const hoursEl = document.getElementById('timeline-hours');
   const rowsEl = document.getElementById('timeline-rows');
 
-  const WINDOW = 12; // 24hr window, NOW at center (±12 hours)
+  const WINDOW = currentWindow; // half-span; controlled by window selector buttons
   const TOTAL_SPAN = WINDOW * 2;
 
   // Hours row — mark every 2 hours across the 24hr window
