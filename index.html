@@ -13,7 +13,6 @@
     --border: #1e2d45;
     --accent: #00d4ff;
     --accent2: #ff6b35;
-    --accent3: #7cfc00;
     --gold: #ffd700;
     --text: #e8f4ff;
     --text-dim: #6b8aaa;
@@ -21,595 +20,114 @@
     --arriving: #00ff88;
     --leaving: #ff4466;
     --on-duty: #00d4ff;
-    --shift-a: #7c3aed;
-    --shift-b: #0ea5e9;
-    --shift-c: #f59e0b;
-    --glow: 0 0 30px rgba(0,212,255,0.15);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* SCAN LINE OVERLAY */
+  body { background:var(--bg); color:var(--text); font-family:'Barlow',sans-serif; min-height:100vh; overflow-x:hidden; }
   body::before {
-    content:'';
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-    pointer-events: none;
-    z-index: 9999;
+    content:''; position:fixed; inset:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+    pointer-events:none; z-index:9999;
   }
-
-  /* HEADER */
   .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 32px;
-    background: var(--surface);
-    border-bottom: 2px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; background:var(--surface); border-bottom:2px solid var(--border);
+    position:sticky; top:0; z-index:100;
   }
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
+  .header-left { display:flex; align-items:center; gap:20px; }
   .badge {
-    width: 48px;
-    height: 48px;
-    background: linear-gradient(135deg, var(--accent), #0066ff);
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue';
-    font-size: 18px;
-    color: white;
-  }
-  .dept-name {
-    font-family: 'Bebas Neue';
-    font-size: 28px;
-    letter-spacing: 4px;
-    color: var(--accent);
-    text-shadow: 0 0 20px rgba(0,212,255,0.5);
-  }
-  .dept-sub {
-    font-family: 'Barlow Condensed';
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    margin-top: -2px;
-  }
-
-  /* LIVE CLOCK */
-  .live-clock {
-    text-align: center;
-  }
-  .time-display {
-    font-family: 'Bebas Neue';
-    font-size: 52px;
-    letter-spacing: 4px;
-    color: var(--text);
-    line-height: 1;
-    text-shadow: 0 0 30px rgba(255,255,255,0.2);
-  }
-  .time-display .seconds {
-    color: var(--accent);
-    font-size: 40px;
-  }
-  .date-display {
-    font-family: 'Barlow Condensed';
-    font-size: 14px;
-    letter-spacing: 3px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  /* VIEW TABS */
-  .view-tabs {
-    display: flex;
-    gap: 4px;
-    background: var(--bg);
-    padding: 4px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-  .tab {
-    font-family: 'Barlow Condensed';
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 8px 24px;
-    border: none;
-    background: transparent;
-    color: var(--text-dim);
-    cursor: pointer;
-    border-radius: 5px;
-    transition: all 0.2s;
-  }
-  .tab.active {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .tab:hover:not(.active) {
-    background: var(--surface2);
-    color: var(--text);
-  }
-
-  /* MONTH NAV */
-  .month-nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 32px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .month-nav-inner {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 auto;
-  }
-  .month-btn {
-    font-family: 'Barlow Condensed';
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    padding: 6px 20px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    color: var(--text-dim);
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.2s;
-  }
-  .month-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .month-title {
-    font-family: 'Bebas Neue';
-    font-size: 32px;
-    letter-spacing: 6px;
-    color: var(--text);
-    min-width: 260px;
-    text-align: center;
-  }
-
-  /* CONTENT */
-  .content { padding: 24px 32px; }
-
-  /* =================== DAY VIEW =================== */
-  #view-day {}
-
-  .status-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .status-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    position: relative;
-    overflow: hidden;
-  }
-  .status-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-  }
-  .status-card.on-duty::before { background: var(--on-duty); }
-  .status-card.arriving::before { background: var(--arriving); }
-  .status-card.leaving::before { background: var(--leaving); }
-  .status-label {
-    font-family: 'Barlow Condensed';
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 10px;
-  }
-  .status-card.on-duty .status-label { color: var(--on-duty); }
-  .status-card.arriving .status-label { color: var(--arriving); }
-  .status-card.leaving .status-label { color: var(--leaving); }
-  .status-officers {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .officer-pill {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-radius: 50px;
-    font-family: 'Barlow Condensed';
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-  .officer-pill.on-duty {
-    background: rgba(0,212,255,0.1);
-    border: 1px solid rgba(0,212,255,0.3);
-    color: var(--on-duty);
-  }
-  .officer-pill.arriving {
-    background: rgba(0,255,136,0.1);
-    border: 1px solid rgba(0,255,136,0.3);
-    color: var(--arriving);
-  }
-  .officer-pill.leaving {
-    background: rgba(255,68,102,0.1);
-    border: 1px solid rgba(255,68,102,0.3);
-    color: var(--leaving);
-  }
-  .pill-time {
-    font-size: 14px;
-    font-weight: 400;
-    opacity: 0.7;
-  }
-
-  /* SHIFT TIMELINE */
-  .shift-section-title {
-    font-family: 'Bebas Neue';
-    font-size: 22px;
-    letter-spacing: 4px;
-    color: var(--text-dim);
-    margin-bottom: 16px;
-    text-transform: uppercase;
-  }
-  .timeline-container {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 24px;
-  }
-  .timeline-hours {
-    display: flex;
-    margin-bottom: 12px;
-    padding-left: 160px;
-  }
-  .timeline-hour {
-    flex: 1;
-    text-align: center;
-    font-family: 'DM Mono';
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-  .timeline-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-    position: relative;
-  }
-  .timeline-name {
-    width: 160px;
-    font-family: 'Barlow Condensed';
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: 1px;
-    flex-shrink: 0;
-  }
-
-  .timeline-bar {
-    position: absolute;
-    height: 100%;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    padding: 0 10px;
-    font-family: 'DM Mono';
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .timeline-bar.shift-a { background: linear-gradient(90deg, rgba(124,58,237,0.6), rgba(124,58,237,0.3)); border-left: 3px solid var(--shift-a); color: #c4b5fd; }
-  .timeline-bar.shift-b { background: linear-gradient(90deg, rgba(14,165,233,0.6), rgba(14,165,233,0.3)); border-left: 3px solid var(--shift-b); color: #7dd3fc; }
-  .timeline-bar.shift-c { background: linear-gradient(90deg, rgba(245,158,11,0.6), rgba(245,158,11,0.3)); border-left: 3px solid var(--shift-c); color: #fcd34d; }
-  .timeline-bar.shift-day { background: linear-gradient(90deg, rgba(16,185,129,0.6), rgba(16,185,129,0.3)); border-left: 3px solid #10b981; color: #6ee7b7; }
-  /* Static NOW line — sits over the bar-track area, always centered */
-  .timeline-track-wrapper {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-  }
-  .static-now-line {
-    position: absolute;
-    top: 0; bottom: 0;
-    left: 50%;
-    width: 2px;
-    transform: translateX(-50%);
-    background: var(--accent2);
-    z-index: 20;
-    box-shadow: 0 0 10px var(--accent2), 0 0 3px var(--accent2);
-    pointer-events: none;
-  }
-  /* Single NOW label above the whole track, not repeated per row */
-  .timeline-now-label {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Bebas Neue';
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: var(--accent2);
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 30;
-  }
-  .timeline-bar-container {
-    height: 36px;
-    background: rgba(255,255,255,0.02);
-    border-radius: 4px;
-    position: relative;
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-
-  /* =================== WEEK VIEW =================== */
-  .week-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 12px;
-  }
-  .week-day-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    min-height: 300px;
-  }
-  .week-day-card.today {
-    border-color: var(--accent);
-    box-shadow: 0 0 20px rgba(0,212,255,0.15);
-  }
-  .week-day-header {
-    padding: 12px 14px;
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-  }
-  .week-day-name {
-    font-family: 'Barlow Condensed';
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-  }
-  .week-day-num {
-    font-family: 'Bebas Neue';
-    font-size: 36px;
-    line-height: 1;
-    color: var(--text);
-  }
-  .week-day-card.today .week-day-num { color: var(--accent); }
-  .week-day-card.today .week-day-name { color: var(--accent); }
-  .week-shifts {
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .week-shift-item {
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-family: 'Barlow Condensed';
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    line-height: 1.2;
-  }
-  .week-shift-item .shift-time {
-    font-weight: 400;
-    font-size: 12px;
-    opacity: 0.75;
-    display: block;
-    font-family: 'DM Mono';
-  }
-  .week-shift-item.shift-a { background: rgba(124,58,237,0.15); border-left: 3px solid var(--shift-a); color: #c4b5fd; }
-  .week-shift-item.shift-b { background: rgba(14,165,233,0.15); border-left: 3px solid var(--shift-b); color: #7dd3fc; }
-  .week-shift-item.shift-c { background: rgba(245,158,11,0.15); border-left: 3px solid var(--shift-c); color: #fcd34d; }
-  .week-shift-item.shift-day { background: rgba(16,185,129,0.15); border-left: 3px solid #10b981; color: #6ee7b7; }
-  .week-shift-item.special { background: rgba(255,215,0,0.1); border-left: 3px solid var(--gold); color: var(--gold); }
-  .week-event-tag {
-    font-family: 'Barlow Condensed';
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    background: rgba(255,215,0,0.15);
-    color: var(--gold);
-    border-radius: 3px;
-    margin: 6px 10px 0;
-    display: inline-block;
-  }
-  .week-nav {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-  .week-label {
-    font-family: 'Bebas Neue';
-    font-size: 24px;
-    letter-spacing: 3px;
-    color: var(--text-dim);
-  }
-  .week-nav-btn {
-    font-family: 'Barlow Condensed';
-    font-size: 16px;
-    font-weight: 700;
-    padding: 6px 18px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    color: var(--text-dim);
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.2s;
-    letter-spacing: 1px;
-  }
-  .week-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* =================== MONTH VIEW =================== */
-  .month-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-  }
-  .month-day-header {
-    font-family: 'Barlow Condensed';
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: var(--text-muted);
-    text-align: center;
-    padding: 8px 0;
-    text-transform: uppercase;
-  }
-  .month-cell {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    min-height: 130px;
-    padding: 8px;
-    position: relative;
-  }
-  .month-cell.empty { background: transparent; border-color: transparent; }
-  .month-cell.today {
-    border-color: var(--accent);
-    box-shadow: 0 0 15px rgba(0,212,255,0.1);
-  }
-  .month-cell.past { opacity: 0.4; }
-  .month-num {
-    font-family: 'Bebas Neue';
-    font-size: 24px;
-    color: var(--text-dim);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .month-cell.today .month-num {
-    color: var(--accent);
-    font-size: 28px;
-  }
-  .month-event {
-    font-family: 'Barlow Condensed';
-    font-size: 11px;
-    letter-spacing: 0.5px;
-    padding: 2px 6px;
-    border-radius: 3px;
-    margin-bottom: 3px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block;
-  }
-  .month-event.shift-a { background: rgba(124,58,237,0.2); color: #c4b5fd; }
-  .month-event.shift-b { background: rgba(14,165,233,0.2); color: #7dd3fc; }
-  .month-event.shift-c { background: rgba(245,158,11,0.2); color: #fcd34d; }
-  .month-event.shift-day { background: rgba(16,185,129,0.2); color: #6ee7b7; }
-  .month-event.special { background: rgba(255,215,0,0.15); color: var(--gold); }
-  .month-event-note {
-    font-family: 'Barlow Condensed';
-    font-size: 10px;
-    color: var(--gold);
-    letter-spacing: 0.5px;
-    margin-bottom: 2px;
-  }
-
-  /* LEGEND */
-  .legend {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    padding: 12px 32px;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    position: fixed;
-    bottom: 0;
-    left: 0; right: 0;
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Barlow Condensed';
-    font-size: 14px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-  }
-  .legend-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-  }
-  .pulse {
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-  .live-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--arriving);
-    box-shadow: 0 0 8px var(--arriving);
-    animation: pulse 1.5s ease-in-out infinite;
-  }
-
-  .hidden { display: none !important; }
-
-  /* WINDOW SELECTOR BUTTONS */
-  .win-btn {
-    font-family: 'Barlow Condensed';
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 5px 14px;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.2s;
-  }
-  .win-btn.active {
-    background: var(--accent2);
-    color: var(--bg);
-  }
-  .win-btn:hover:not(.active) {
-    background: var(--surface2);
-    color: var(--text);
-  }
-
-  /* Past day dimming */
-  .month-cell.past { opacity: 0.35; }
+    width:48px; height:48px; background:linear-gradient(135deg,var(--accent),#0066ff);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue'; font-size:18px; color:white;
+  }
+  .dept-name { font-family:'Bebas Neue'; font-size:28px; letter-spacing:4px; color:var(--accent); text-shadow:0 0 20px rgba(0,212,255,0.5); white-space:nowrap; }
+  .dept-sub { font-family:'Barlow Condensed'; font-size:12px; letter-spacing:3px; color:var(--text-dim); text-transform:uppercase; margin-top:-2px; }
+  .live-clock { text-align:center; }
+  .time-display { font-family:'Bebas Neue'; font-size:52px; letter-spacing:4px; color:var(--text); line-height:1; text-shadow:0 0 30px rgba(255,255,255,0.2); }
+  .time-display .seconds { color:var(--accent); font-size:40px; }
+  .date-display { font-family:'Barlow Condensed'; font-size:14px; letter-spacing:3px; color:var(--text-dim); text-transform:uppercase; margin-top:2px; }
+  .view-tabs { display:flex; gap:4px; background:var(--bg); padding:4px; border-radius:8px; border:1px solid var(--border); }
+  .tab { font-family:'Barlow Condensed'; font-size:16px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:8px 24px; border:none; background:transparent; color:var(--text-dim); cursor:pointer; border-radius:5px; transition:all 0.2s; }
+  .tab.active { background:var(--accent); color:var(--bg); }
+  .tab:hover:not(.active) { background:var(--surface2); color:var(--text); }
+  .month-nav { display:flex; align-items:center; gap:12px; padding:12px 32px; background:var(--surface); border-bottom:1px solid var(--border); }
+  .month-nav-inner { display:flex; align-items:center; gap:12px; margin:0 auto; }
+  .month-btn { font-family:'Barlow Condensed'; font-size:18px; font-weight:700; letter-spacing:1px; padding:6px 20px; border:1px solid var(--border); background:var(--surface2); color:var(--text-dim); cursor:pointer; border-radius:4px; transition:all 0.2s; }
+  .month-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .month-title { font-family:'Bebas Neue'; font-size:32px; letter-spacing:6px; color:var(--text); min-width:260px; text-align:center; }
+  .content { padding:24px 32px; }
+  .status-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+  .status-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; position:relative; overflow:hidden; }
+  .status-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
+  .status-card.on-duty::before { background:var(--on-duty); }
+  .status-card.arriving::before { background:var(--arriving); }
+  .status-card.leaving::before { background:var(--leaving); }
+  .status-label { font-family:'Barlow Condensed'; font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+  .status-card.on-duty .status-label { color:var(--on-duty); }
+  .status-card.arriving .status-label { color:var(--arriving); }
+  .status-card.leaving .status-label { color:var(--leaving); }
+  .status-officers { display:flex; flex-wrap:wrap; gap:8px; }
+  .officer-pill { display:flex; align-items:center; gap:8px; padding:8px 16px; border-radius:50px; font-family:'Barlow Condensed'; font-size:20px; font-weight:700; letter-spacing:1px; border:1px solid; }
+  .pill-time { font-size:14px; font-weight:400; opacity:0.7; }
+  .shift-section-title { font-family:'Bebas Neue'; font-size:22px; letter-spacing:4px; color:var(--text-dim); text-transform:uppercase; }
+  .timeline-container { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:24px; }
+  .timeline-name { width:160px; font-family:'Barlow Condensed'; font-size:20px; font-weight:700; color:var(--text); letter-spacing:1px; flex-shrink:0; }
+  .timeline-bar { position:absolute; height:100%; border-radius:4px; display:flex; align-items:center; padding:0 10px; font-family:'DM Mono'; font-size:12px; font-weight:500; white-space:nowrap; overflow:hidden; border-left:3px solid; }
+  .week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:12px; }
+  .week-day-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; min-height:300px; }
+  .week-day-card.today { border-color:var(--accent); box-shadow:0 0 20px rgba(0,212,255,0.15); }
+  .week-day-header { padding:12px 14px; background:var(--surface2); border-bottom:1px solid var(--border); }
+  .week-day-name { font-family:'Barlow Condensed'; font-size:13px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; }
+  .week-day-num { font-family:'Bebas Neue'; font-size:36px; line-height:1; color:var(--text); }
+  .week-day-card.today .week-day-num { color:var(--accent); }
+  .week-day-card.today .week-day-name { color:var(--accent); }
+  .week-shifts { padding:10px; display:flex; flex-direction:column; gap:6px; }
+  .week-shift-item { padding:6px 10px; border-radius:6px; font-family:'Barlow Condensed'; font-size:15px; font-weight:700; letter-spacing:0.5px; line-height:1.2; border-left:3px solid; }
+  .week-shift-item .shift-time { font-weight:400; font-size:12px; opacity:0.75; display:block; font-family:'DM Mono'; }
+  .week-event-tag { font-family:'Barlow Condensed'; font-size:11px; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; background:rgba(255,215,0,0.15); color:var(--gold); border-radius:3px; margin:6px 10px 0; display:inline-block; }
+  .month-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .month-day-header { font-family:'Barlow Condensed'; font-size:13px; letter-spacing:2px; color:var(--text-muted); text-align:center; padding:8px 0; text-transform:uppercase; }
+  .month-cell { background:var(--surface); border:1px solid var(--border); border-radius:8px; min-height:130px; padding:8px; cursor:pointer; transition:box-shadow 0.15s; }
+  .month-cell:not(.empty):hover { box-shadow:0 0 0 2px var(--accent); }
+  .month-cell.empty { background:transparent; border-color:transparent; cursor:default; }
+  .month-cell.today { border-color:var(--accent); box-shadow:0 0 15px rgba(0,212,255,0.1); }
+  .month-cell.past { opacity:0.35; }
+  .month-num { font-family:'Bebas Neue'; font-size:24px; color:var(--text-dim); line-height:1; margin-bottom:6px; }
+  .month-cell.today .month-num { color:var(--accent); font-size:28px; }
+  .month-event { font-family:'Barlow Condensed'; font-size:11px; letter-spacing:0.5px; padding:2px 6px; border-radius:3px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; border-left:2px solid; }
+  .month-event-note { font-family:'Barlow Condensed'; font-size:10px; color:var(--gold); letter-spacing:0.5px; margin-bottom:2px; }
+  .legend { display:flex; gap:16px; align-items:center; padding:10px 32px; background:var(--surface); border-top:1px solid var(--border); position:fixed; bottom:0; left:0; right:0; flex-wrap:wrap; }
+  .legend-item { display:flex; align-items:center; gap:6px; font-family:'Barlow Condensed'; font-size:13px; letter-spacing:1px; color:var(--text-dim); }
+  .legend-swatch { width:24px; height:10px; border-radius:3px; flex-shrink:0; }
+  .legend-divider { width:1px; height:20px; background:var(--border); margin:0 4px; }
+  .live-dot { width:10px; height:10px; border-radius:50%; background:var(--arriving); box-shadow:0 0 8px var(--arriving); animation:pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hidden { display:none !important; }
+  .win-btn { font-family:'Barlow Condensed'; font-size:14px; font-weight:700; letter-spacing:1px; padding:5px 14px; border:none; background:transparent; color:var(--text-muted); cursor:pointer; border-radius:4px; transition:all 0.2s; }
+  .win-btn.active { background:var(--accent2); color:#000; }
+  .win-btn:hover:not(.active) { color:var(--text); background:var(--surface2); }
+  .month-edit-overlay { position:fixed; inset:0; z-index:500; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:center; }
+  .month-edit-panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; min-width:480px; max-width:620px; width:90vw; max-height:80vh; display:flex; flex-direction:column; gap:14px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+  .month-edit-header { display:flex; align-items:center; justify-content:space-between; }
+  .month-edit-title { font-family:'Bebas Neue'; font-size:22px; letter-spacing:3px; color:var(--accent); }
+  .month-edit-close { font-family:'Barlow Condensed'; font-size:18px; background:transparent; border:1px solid var(--border); color:var(--text-dim); padding:4px 12px; border-radius:6px; cursor:pointer; }
+  .month-edit-close:hover { border-color:var(--leaving); color:var(--leaving); }
+  .month-edit-shifts { overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:8px; }
+  .month-edit-col-hdr { display:grid; grid-template-columns:1fr 68px 68px 34px; gap:8px; font-family:'Barlow Condensed'; font-size:11px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; padding:0 2px; }
+  .month-edit-row { display:grid; grid-template-columns:1fr 68px 68px 34px; gap:8px; align-items:center; }
+  .month-edit-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:4px; }
+  .month-edit-save { font-family:'Barlow Condensed'; font-size:16px; font-weight:700; letter-spacing:2px; padding:8px 28px; border:none; background:var(--accent); color:var(--bg); cursor:pointer; border-radius:6px; transition:all 0.2s; }
+  .month-edit-save:hover { background:#00b8e0; }
+  .month-edit-add { font-family:'Barlow Condensed'; font-size:14px; font-weight:700; letter-spacing:1px; padding:8px 20px; border:1px dashed var(--border); background:transparent; color:var(--text-dim); cursor:pointer; border-radius:6px; transition:all 0.15s; }
+  .month-edit-add:hover { border-color:var(--accent); color:var(--accent); }
+  .editor-input { font-family:'DM Mono'; font-size:13px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:4px; width:100%; transition:border-color 0.15s; }
+  .editor-input:focus { outline:none; border-color:var(--accent); }
+  .editor-del-btn { font-family:'Barlow Condensed'; font-size:18px; background:transparent; border:1px solid var(--border); color:var(--leaving); padding:4px 10px; border-radius:4px; cursor:pointer; line-height:1; }
+  .editor-del-btn:hover { background:rgba(255,68,102,0.15); border-color:var(--leaving); }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="header">
   <div class="header-left">
     <div class="badge">PD</div>
@@ -618,22 +136,17 @@
       <div class="dept-sub">Schedule Command Center</div>
     </div>
   </div>
-
   <div class="live-clock">
-    <div class="time-display" id="clock-time">
-      <span id="clock-hm">00:00</span><span class="seconds">:00</span>
-    </div>
+    <div class="time-display"><span id="clock-hm">00:00</span><span class="seconds">:00</span></div>
     <div class="date-display" id="clock-date">–</div>
   </div>
-
   <div class="view-tabs">
     <button class="tab active" onclick="setView('day')">Day</button>
     <button class="tab" onclick="setView('week')">Week</button>
-    <button class="tab" onclick="setView('month')">Month</button>
+    <button class="tab" onclick="setView('month')">Month ✏</button>
   </div>
 </div>
 
-<!-- MONTH NAV (shown in month and week views) -->
 <div class="month-nav" id="month-nav" style="display:none;">
   <div class="month-nav-inner">
     <button class="month-btn" onclick="prevMonth()">◀ PREV</button>
@@ -641,8 +154,6 @@
     <button class="month-btn" onclick="nextMonth()">NEXT ▶</button>
   </div>
 </div>
-
-<!-- WEEK NAV -->
 <div class="month-nav" id="week-nav" style="display:none;">
   <div class="month-nav-inner">
     <button class="month-btn" onclick="prevWeek()">◀ PREV</button>
@@ -651,10 +162,7 @@
   </div>
 </div>
 
-<!-- CONTENT -->
 <div class="content" style="padding-bottom:70px;">
-
-  <!-- DAY VIEW -->
   <div id="view-day">
     <div class="status-strip">
       <div class="status-card on-duty">
@@ -670,621 +178,644 @@
         <div class="status-officers" id="day-leaving"></div>
       </div>
     </div>
-
     <div class="timeline-container">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-        <div class="shift-section-title" style="margin-bottom:0;">Timeline — <span id="day-date-label">–</span></div>
+        <div class="shift-section-title">Timeline — <span id="day-date-label">–</span></div>
         <div style="display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:6px;border:1px solid var(--border);">
           <button class="win-btn active" onclick="setWindow(6)" id="win-12">12HR</button>
           <button class="win-btn" onclick="setWindow(12)" id="win-24">24HR</button>
           <button class="win-btn" onclick="setWindow(18)" id="win-36">36HR</button>
           <button class="win-btn" onclick="setWindow(24)" id="win-48">48HR</button>
-          <button class="win-btn" onclick="setWindow(36)" id="win-72">72HR</button>
         </div>
       </div>
-      <div style="display:flex;margin-bottom:6px;align-items:flex-end;">
+      <div style="display:flex;margin-bottom:2px;">
         <div style="width:160px;flex-shrink:0;"></div>
-        <div style="flex:1;position:relative;height:28px;">
-          <div style="position:absolute;left:50%;transform:translateX(-50%);bottom:10px;font-family:'Bebas Neue';font-size:14px;letter-spacing:2px;color:var(--accent2);white-space:nowrap;">▼ NOW</div>
-          <div style="position:relative;height:20px;" id="timeline-hours"></div>
+        <div style="flex:1;position:relative;height:18px;">
+          <div style="position:absolute;left:50%;transform:translateX(-50%);font-family:'Bebas Neue';font-size:13px;letter-spacing:2px;color:var(--accent2);white-space:nowrap;line-height:1;">▼ NOW</div>
         </div>
+      </div>
+      <div style="display:flex;margin-bottom:8px;">
+        <div style="width:160px;flex-shrink:0;"></div>
+        <div style="flex:1;position:relative;height:16px;" id="timeline-hours"></div>
       </div>
       <div id="timeline-rows"></div>
     </div>
   </div>
 
-  <!-- WEEK VIEW -->
   <div id="view-week" class="hidden">
     <div class="week-grid" id="week-grid"></div>
   </div>
 
-  <!-- MONTH VIEW -->
   <div id="view-month" class="hidden">
     <div class="month-grid" id="month-grid"></div>
   </div>
-
 </div>
 
-<!-- LEGEND -->
 <div class="legend">
   <div style="display:flex;align-items:center;gap:8px;">
     <div class="live-dot"></div>
     <span style="font-family:'Barlow Condensed';font-size:14px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;">Live</span>
   </div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--shift-a)"></div> A: Night (6P–6A)</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--shift-b)"></div> B: Day (6A–6P)</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--shift-c)"></div> C: Swing (varies)</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div> Day Shift</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Special/Event</div>
-  <div style="margin-left:auto;font-family:'DM Mono';font-size:12px;color:var(--text-muted);">AUTO-REFRESH EVERY 60s</div>
+  <div class="legend-divider"></div>
+  <div id="legend-items" style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;"></div>
+  <div style="margin-left:auto;font-family:'DM Mono';font-size:12px;color:var(--text-muted);">AUTO-REFRESH 60s</div>
+</div>
+
+<div class="month-edit-overlay hidden" id="edit-overlay" onclick="closeEditOverlay(event)">
+  <div class="month-edit-panel" onclick="event.stopPropagation()">
+    <div class="month-edit-header">
+      <div class="month-edit-title" id="edit-overlay-title">–</div>
+      <button class="month-edit-close" onclick="closeEditOverlay()">✕ CLOSE</button>
+    </div>
+    <div class="month-edit-col-hdr"><div>Officer</div><div>Start</div><div>End</div><div></div></div>
+    <div class="month-edit-shifts" id="edit-overlay-shifts"></div>
+    <div class="month-edit-actions">
+      <button class="month-edit-add" onclick="editAddShift()">+ Add Shift</button>
+      <button class="month-edit-save" onclick="editSave()">SAVE DAY</button>
+    </div>
+  </div>
 </div>
 
 <script>
 // =============================================
-// SCHEDULE DATA  (parsed from xlsx)
+// PERSON COLOR PALETTE
+// Grouped by team/role — visually cohesive within group, distinct across groups
+// SGT Volz night team: violet family
+// SGT Darabon/Woodrow night team: teal family
+// Day shift: amber/gold family
+// LT Wentworth: red (command authority)
+// Huckle (asst director): rose/pink
 // =============================================
-// Format: scheduleData[monthIndex][day] = [{ name, start, end, shiftType, note }]
-// monthIndex: 0=May,1=Jun,2=Jul,3=Aug,4=Sep,5=Oct,6=Nov,7=Dec
-// Times as decimal hours (e.g. 6.0 = 6am, 18.0 = 6pm, 30.0 = 6am next day)
+const COLORS = {
+  // Command
+  Wentworth: { bg:'rgba(239,68,68,0.45)',    bd:'#ef4444', tx:'#fee2e2' },
+  Huckle:    { bg:'rgba(236,72,153,0.4)',    bd:'#ec4899', tx:'#fce7f3' },
+  // Day shift
+  Caldwell:  { bg:'rgba(245,158,11,0.5)',    bd:'#f59e0b', tx:'#fef3c7' },
+  Simons:    { bg:'rgba(251,191,36,0.4)',    bd:'#fbbf24', tx:'#fffbeb' },
+  // SGT Darabon team (teal/cyan family — Woodrow shares hue, slightly shifted)
+  Darabon:   { bg:'rgba(20,184,166,0.5)',    bd:'#14b8a6', tx:'#99f6e4' },
+  Morrill:   { bg:'rgba(45,212,191,0.4)',    bd:'#2dd4bf', tx:'#ccfbf1' },
+  Bombard:   { bg:'rgba(94,234,212,0.35)',   bd:'#5eead4', tx:'#f0fdfa' },
+  Woodrow:   { bg:'rgba(16,185,129,0.45)',   bd:'#10b981', tx:'#d1fae5' },
+  // SGT Volz team (violet/purple family)
+  Volz:      { bg:'rgba(139,92,246,0.55)',   bd:'#8b5cf6', tx:'#ddd6fe' },
+  Meyers:    { bg:'rgba(167,139,250,0.45)',  bd:'#a78bfa', tx:'#ede9fe' },
+  Ladison:   { bg:'rgba(196,181,253,0.4)',   bd:'#c4b5fd', tx:'#f5f3ff' },
+  // Others
+  Dumas:     { bg:'rgba(99,102,241,0.4)',    bd:'#6366f1', tx:'#e0e7ff' },
+  Wilson:    { bg:'rgba(107,114,128,0.4)',   bd:'#6b7280', tx:'#f3f4f6' },
+};
 
-let currentWindow = 6; // half-span in hours; 6 = 12hr total window (±6 around NOW)
+function normalizeName(n) {
+  if (!n) return '';
+  return n.replace(/\s+/g,' ').trim().replace(/[?.]/g,'');
+}
 
-const MONTHS = ['May','June','July','August','September','October','November','December'];
-const MONTH_NUMS = [4,5,6,7,8,9,10,11]; // 0-indexed month numbers (May=4)
-const YEAR = 2026;
+function getColor(name) {
+  const n = normalizeName(name);
+  if (COLORS[n]) return COLORS[n];
+  const first = n.split(' ')[0];
+  if (COLORS[first]) return COLORS[first];
+  // Hash fallback
+  let h=0; for (let i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))&0xffffffff;
+  const hue=Math.abs(h)%360;
+  return {bg:`hsla(${hue},55%,50%,0.4)`,bd:`hsl(${hue},55%,60%)`,tx:`hsl(${hue},70%,90%)`};
+}
 
-// Helper to parse time strings like "6a", "2p", "10a", "4p"
+const LEGEND_GROUPS = [
+  {label:'Command',    names:['Wentworth','Huckle']},
+  {label:'Day Shift',  names:['Caldwell','Simons']},
+  {label:'Darabon Crew', names:['Darabon','Woodrow','Morrill','Bombard']},
+  {label:'Volz Crew',  names:['Volz','Meyers','Ladison']},
+];
+
+function buildLegend() {
+  let html='';
+  LEGEND_GROUPS.forEach((g,gi) => {
+    if (gi>0) html+=`<div class="legend-divider"></div>`;
+    html+=`<span style="font-family:'Barlow Condensed';font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-right:4px;">${g.label}</span>`;
+    g.names.forEach(n=>{
+      const c=getColor(n);
+      html+=`<span class="legend-item"><span class="legend-swatch" style="background:${c.bd};"></span>${n}</span>`;
+    });
+  });
+  document.getElementById('legend-items').innerHTML=html;
+}
+
+// =============================================
+// SCHEDULE DATA
+// =============================================
+const MONTHS=['May','June','July','August','September','October','November','December'];
+const MONTH_NUMS=[4,5,6,7,8,9,10,11];
+const YEAR=2026;
+
 function parseTime(t) {
   if (!t) return null;
-  t = t.trim().toLowerCase().replace(/\s/g,'');
-  const m = t.match(/^(\d+)([ap])/);
+  t=t.trim().toLowerCase().replace(/\s/g,'');
+  const m=t.match(/^(\d+)([ap])/);
   if (!m) return null;
-  let h = parseInt(m[1]);
-  const ap = m[2];
-  if (ap === 'p' && h !== 12) h += 12;
-  if (ap === 'a' && h === 12) h = 0;
+  let h=parseInt(m[1]);
+  if (m[2]==='p'&&h!==12) h+=12;
+  if (m[2]==='a'&&h===12) h=0;
   return h;
 }
 
-// Parse shift string like "Wentworth(6a-2p)" → {name, start, end}
 function parseShift(s) {
-  if (!s || typeof s !== 'string') return null;
-  s = s.trim();
-  // Remove leading shift codes like "A:", "B:", "B2:", "C:", etc.
-  const prefixMatch = s.match(/^[A-C]\d*:\s*/i);
-  if (prefixMatch) s = s.slice(prefixMatch[0].length).trim();
-
-  const timeMatch = s.match(/^(.+?)\s*\((\d+[ap])-(\d+[ap])\)/i);
-  if (timeMatch) {
-    const name = timeMatch[1].trim();
-    let start = parseTime(timeMatch[2]);
-    let end = parseTime(timeMatch[3]);
-    if (end !== null && start !== null && end <= start) end += 24; // overnight
-    return { name: normalizeName(name), start, end };
+  if (!s||typeof s!=='string') return null;
+  s=s.trim().replace(/^[A-C]\d*:\s*/i,'').trim();
+  const tm=s.match(/^(.+?)\s*\((\d+[ap])-(\d+[ap])\)/i);
+  if (tm) {
+    let st=parseTime(tm[2]),en=parseTime(tm[3]);
+    if (en!==null&&st!==null&&en<=st) en+=24;
+    return {name:normalizeName(tm[1].trim()),start:st,end:en};
   }
-  // Pattern like "Woodrow 6a-6p" or "Darabon(6a-6p)"
-  const simple = s.match(/^([A-Za-z]+)\s+(\d+[ap])-(\d+[ap])/i);
-  if (simple) {
-    let start = parseTime(simple[2]);
-    let end = parseTime(simple[3]);
-    if (end !== null && start !== null && end <= start) end += 24;
-    return { name: normalizeName(simple[1]), start, end };
+  const sm=s.match(/^([A-Za-z]+)\s+(\d+[ap])-(\d+[ap])/i);
+  if (sm) {
+    let st=parseTime(sm[2]),en=parseTime(sm[3]);
+    if (en!==null&&st!==null&&en<=st) en+=24;
+    return {name:normalizeName(sm[1]),start:st,end:en};
   }
   return null;
 }
 
-function normalizeName(n) {
-  // Clean up name
-  return n.replace(/\s+/g,' ').trim()
-    .replace(/^(B|A|C)\d*:\s*/i,'')
-    .replace(/\.$/, '')
-    .replace(/\?/g,'')
-    .trim();
-}
-
-// Determine shift type from original string prefix
-function shiftType(raw) {
-  if (!raw) return 'shift-day';
-  const r = raw.trim();
-  if (/^A:/i.test(r)) return 'shift-a';
-  if (/^B/i.test(r)) return 'shift-b';
-  if (/^C:/i.test(r)) return 'shift-c';
-  return 'shift-day';
-}
-
-// Raw schedule data extracted from xlsx
-// Structure: [monthIdx][dayOfMonth] = array of raw shift strings
-const RAW = {};
-
-// Helper to set
-function addShift(mi, day, raw) {
-  if (!RAW[mi]) RAW[mi] = {};
-  if (!RAW[mi][day]) RAW[mi][day] = [];
+const RAW={};
+function addShift(mi,day,raw){
+  if(!RAW[mi])RAW[mi]={};
+  if(!RAW[mi][day])RAW[mi][day]=[];
   RAW[mi][day].push(raw);
 }
 
-// ---- MAY (mi=0) ----
-// May 1
-addShift(0,1,'Wentworth(6a-2p)'); addShift(0,1,'B: Caldwell(8a-6p)'); addShift(0,1,'C: Meyers(4p-4a)'); addShift(0,1,'A: Volz(6p-6a)'); addShift(0,1,'A: Ladison(6p-2a)');
-// May 2
-addShift(0,2,'B: Caldwell(6a-6p)'); addShift(0,2,'Dumas(10a-4p)'); addShift(0,2,'C: Meyers(4p-4a)'); addShift(0,2,'A: Volz(6p-6a)'); addShift(0,2,'A: Ladison(6p-2a)');
-// May 3
-addShift(0,3,'B: Caldwell(6a-6p)'); addShift(0,3,'Dumas(10a-2p)'); addShift(0,3,'C: Meyers(2p-2a)'); addShift(0,3,'A: Volz(6p-6a)'); addShift(0,3,'A: Ladison(12a-6a)');
-// May 4
-addShift(0,4,'B: Wentworth(6a-2p)'); addShift(0,4,'B: Simons(8a-2p)'); addShift(0,4,'Woodrow(2p-2a)'); addShift(0,4,'A: Bombard(6p-6a)'); addShift(0,4,'A: Ladison(6p-6a)');
-// May 5
-addShift(0,5,'Wentworth(6a-2p)'); addShift(0,5,'B2: Simons(8a-2p)'); addShift(0,5,'Woodrow(2p-2a)'); addShift(0,5,'A: Bombard(6p-6a)');
-// May 6
-addShift(0,6,'B: Wentworth(6a-2p)'); addShift(0,6,'C: Meyers(2p-2a)'); addShift(0,6,'A: Volz(6p-6a)'); addShift(0,6,'A: Ladison(6p-6a)');
-// May 7
-addShift(0,7,'B: Wentworth(6a-2p)'); addShift(0,7,'C: Meyers(2p-2a)'); addShift(0,7,'A: Volz(6p-4a)'); addShift(0,7,'A: Ladison(6p-6a)');
-// May 8
-addShift(0,8,'Wentwoth(6a-2p)'); addShift(0,8,'B: Caldwell(8a-6p)'); addShift(0,8,'C: Darabon(10a-8p)'); addShift(0,8,'A: Bombard(6p-2a)'); addShift(0,8,'A: Morrill(6p-6a)');
-// May 9
-addShift(0,9,'Woodrow(6a-6p)'); addShift(0,9,'Darabon(7a-7p)'); addShift(0,9,'A: Bombard(6p-6a)'); addShift(0,9,'A: Morrill(6p-6a)');
-// May 10
-addShift(0,10,'Woodrow(6a-6p)'); addShift(0,10,'A: Morrill(6p-6a)'); addShift(0,10,'A: Bombard(6p-4a)');
-// May 11
-addShift(0,11,'Darabon(6a-2p)'); addShift(0,11,'C: Meyers(2p-12a)'); addShift(0,11,'A: Volz(6p-6a)'); addShift(0,11,'A: Ladison(6p-4a)');
-// May 12
-addShift(0,12,'Darabon(6a-2p)'); addShift(0,12,'C: Meyers(2p-12a)'); addShift(0,12,'A: Ladison(6p-6a)'); addShift(0,12,'A: Volz(6p-4a)');
-// May 13
-addShift(0,13,'B: Caldwell(10a-6p)'); addShift(0,13,'Darabon(6a-10a)'); addShift(0,13,'A: Morrill(6p-6a)'); addShift(0,13,'A: Bombard(6p-6a)');
-// May 14
-addShift(0,14,'Wentworth(6a-2p)'); addShift(0,14,'B: Caldwell(8a-6p)'); addShift(0,14,'A: Bombard(6p-6a)'); addShift(0,14,'A: Ladison(6p-6a)');
-// May 15
-addShift(0,15,'Wentworth(6a-2p)'); addShift(0,15,'B: Caldwell(8a-6p)'); addShift(0,15,'A: Ladison(6p-6a)'); addShift(0,15,'A: Volz(6p-6a)');
-// May 16
-addShift(0,16,'B: Caldwell(6a-6p)'); addShift(0,16,'A: Volz(6p-6a)'); addShift(0,16,'A: Ladison(6p-6a)');
-// May 17
-addShift(0,17,'B: Caldwell(6a-6p)'); addShift(0,17,'A: Volz(6p-6a)'); addShift(0,17,'A: Ladison(6p-4a)');
-// May 18
-addShift(0,18,'C: Darabon(6a-2p)'); addShift(0,18,'C: Woodrow(2p-4a)'); addShift(0,18,'A: Bombard(6p-6a)');
-// May 19
-addShift(0,19,'C: Darabon(6a-2p)'); addShift(0,19,'Woodrow(2p-4a)'); addShift(0,19,'A: Bombard(6p-4a)'); addShift(0,19,'A: Morrill(6p-6a)');
-// May 20
-addShift(0,20,'B: Wentworth(6a-2p)'); addShift(0,20,'B: Caldwell(10a-6p)'); addShift(0,20,'Darabon(6a-10a)'); addShift(0,20,'C: Meyers(2p-2a)'); addShift(0,20,'A: Volz(6p-6a)'); addShift(0,20,'A: Ladison(6p-6a)');
-// May 21
-addShift(0,21,'B: Wentworth(6a-2p)'); addShift(0,21,'B: Caldwell(8a-6p)'); addShift(0,21,'C: Meyers(2p-2a)'); addShift(0,21,'A: Volz(6p-6a)'); addShift(0,21,'A: Ladison(6p-6a)');
-// May 22
-addShift(0,22,'Wentwoth(6a-2p)'); addShift(0,22,'B: Caldwell(8a-6p)'); addShift(0,22,'A: Bombard(6p-6a)'); addShift(0,22,'A: Morrill(6p-6a)');
-// May 23
-addShift(0,23,'Woodrow(6a-6p)'); addShift(0,23,'A: Bombard(6p-6a)'); addShift(0,23,'Morrill(6p-6a)');
-// May 24
-addShift(0,24,'Woodrow(6a-6p)'); addShift(0,24,'A: Morrill(6p-6a)'); addShift(0,24,'A: Bombard(6p-4a)');
-// May 25
-addShift(0,25,'Darabon(6a-6p)'); addShift(0,25,'Dumas(8a-12p)'); addShift(0,25,'Woodrow(6p-6a)'); addShift(0,25,'C: Meyers(2p-12a)');
-// May 26
-addShift(0,26,'Darabon(6a-6p)'); addShift(0,26,'C: Meyers(2p-12a)'); addShift(0,26,'A: Volz(6p-4a)');
-// May 27
-addShift(0,27,'B: Wentworth(6a-2p)'); addShift(0,27,'Darabon(6a-10a)'); addShift(0,27,'B: Caldwell(10a-6p)'); addShift(0,27,'C: Woodrow(2p-12a)'); addShift(0,27,'A: Bombard(6p-6a)'); addShift(0,27,'A: Morrill(6p-6a)');
-// May 28
-addShift(0,28,'Wentworth(6a-2p)'); addShift(0,28,'B: Caldwell(8a-6p)'); addShift(0,28,'Morrill(6p-4a)'); addShift(0,28,'A: Bombard(6p-6a)');
-// May 29
-addShift(0,29,'Wentworth(6a-2p)'); addShift(0,29,'B: Caldwell(8a-6p)'); addShift(0,29,'C: Meyers(4p-4a)');
-// May 30
-addShift(0,30,'B: Caldwell(6a-6p)'); addShift(0,30,'Woodrow(6p-6a)'); addShift(0,30,'C: Meyers(2p-2a)');
-// May 31
-addShift(0,31,'B: Caldwell(6a-6p)'); addShift(0,31,'C: Meyers(2p-2a)'); addShift(0,31,'A: Volz(6p-6a)');
+// ---- MAY ----
+addShift(0,1,'Wentworth(6a-2p)'); addShift(0,1,'Caldwell(8a-6p)'); addShift(0,1,'Meyers(4p-4a)'); addShift(0,1,'Volz(6p-6a)'); addShift(0,1,'Ladison(6p-2a)');
+addShift(0,2,'Caldwell(6a-6p)'); addShift(0,2,'Dumas(10a-4p)'); addShift(0,2,'Meyers(4p-4a)'); addShift(0,2,'Volz(6p-6a)'); addShift(0,2,'Ladison(6p-2a)');
+addShift(0,3,'Caldwell(6a-6p)'); addShift(0,3,'Dumas(10a-2p)'); addShift(0,3,'Meyers(2p-2a)'); addShift(0,3,'Volz(6p-6a)'); addShift(0,3,'Ladison(12a-6a)');
+addShift(0,4,'Wentworth(6a-2p)'); addShift(0,4,'Simons(8a-2p)'); addShift(0,4,'Woodrow(2p-2a)'); addShift(0,4,'Bombard(6p-6a)'); addShift(0,4,'Ladison(6p-6a)');
+addShift(0,5,'Wentworth(6a-2p)'); addShift(0,5,'Simons(8a-2p)'); addShift(0,5,'Woodrow(2p-2a)'); addShift(0,5,'Bombard(6p-6a)');
+addShift(0,6,'Wentworth(6a-2p)'); addShift(0,6,'Meyers(2p-2a)'); addShift(0,6,'Volz(6p-6a)'); addShift(0,6,'Ladison(6p-6a)');
+addShift(0,7,'Wentworth(6a-2p)'); addShift(0,7,'Meyers(2p-2a)'); addShift(0,7,'Volz(6p-4a)'); addShift(0,7,'Ladison(6p-6a)');
+addShift(0,8,'Wentworth(6a-2p)'); addShift(0,8,'Caldwell(8a-6p)'); addShift(0,8,'Darabon(10a-8p)'); addShift(0,8,'Bombard(6p-2a)'); addShift(0,8,'Morrill(6p-6a)');
+addShift(0,9,'Woodrow(6a-6p)'); addShift(0,9,'Darabon(7a-7p)'); addShift(0,9,'Bombard(6p-6a)'); addShift(0,9,'Morrill(6p-6a)');
+addShift(0,10,'Woodrow(6a-6p)'); addShift(0,10,'Morrill(6p-6a)'); addShift(0,10,'Bombard(6p-4a)');
+addShift(0,11,'Darabon(6a-2p)'); addShift(0,11,'Meyers(2p-12a)'); addShift(0,11,'Volz(6p-6a)'); addShift(0,11,'Ladison(6p-4a)');
+addShift(0,12,'Darabon(6a-2p)'); addShift(0,12,'Meyers(2p-12a)'); addShift(0,12,'Ladison(6p-6a)'); addShift(0,12,'Volz(6p-4a)');
+addShift(0,13,'Caldwell(10a-6p)'); addShift(0,13,'Darabon(6a-10a)'); addShift(0,13,'Morrill(6p-6a)'); addShift(0,13,'Bombard(6p-6a)');
+addShift(0,14,'Wentworth(6a-2p)'); addShift(0,14,'Caldwell(8a-6p)'); addShift(0,14,'Bombard(6p-6a)'); addShift(0,14,'Ladison(6p-6a)');
+addShift(0,15,'Wentworth(6a-2p)'); addShift(0,15,'Caldwell(8a-6p)'); addShift(0,15,'Ladison(6p-6a)'); addShift(0,15,'Volz(6p-6a)');
+addShift(0,16,'Caldwell(6a-6p)'); addShift(0,16,'Volz(6p-6a)'); addShift(0,16,'Ladison(6p-6a)');
+addShift(0,17,'Caldwell(6a-6p)'); addShift(0,17,'Volz(6p-6a)'); addShift(0,17,'Ladison(6p-4a)');
+addShift(0,18,'Darabon(6a-2p)'); addShift(0,18,'Woodrow(2p-4a)'); addShift(0,18,'Bombard(6p-6a)');
+addShift(0,19,'Darabon(6a-2p)'); addShift(0,19,'Woodrow(2p-4a)'); addShift(0,19,'Bombard(6p-4a)'); addShift(0,19,'Morrill(6p-6a)');
+addShift(0,20,'Wentworth(6a-2p)'); addShift(0,20,'Caldwell(10a-6p)'); addShift(0,20,'Darabon(6a-10a)'); addShift(0,20,'Meyers(2p-2a)'); addShift(0,20,'Volz(6p-6a)'); addShift(0,20,'Ladison(6p-6a)');
+addShift(0,21,'Wentworth(6a-2p)'); addShift(0,21,'Caldwell(8a-6p)'); addShift(0,21,'Meyers(2p-2a)'); addShift(0,21,'Volz(6p-6a)'); addShift(0,21,'Ladison(6p-6a)');
+addShift(0,22,'Wentworth(6a-2p)'); addShift(0,22,'Caldwell(8a-6p)'); addShift(0,22,'Bombard(6p-6a)'); addShift(0,22,'Morrill(6p-6a)');
+addShift(0,23,'Woodrow(6a-6p)'); addShift(0,23,'Bombard(6p-6a)'); addShift(0,23,'Morrill(6p-6a)');
+addShift(0,24,'Woodrow(6a-6p)'); addShift(0,24,'Morrill(6p-6a)'); addShift(0,24,'Bombard(6p-4a)');
+addShift(0,25,'Darabon(6a-6p)'); addShift(0,25,'Dumas(8a-12p)'); addShift(0,25,'Woodrow(6p-6a)'); addShift(0,25,'Meyers(2p-12a)');
+addShift(0,26,'Darabon(6a-6p)'); addShift(0,26,'Meyers(2p-12a)'); addShift(0,26,'Volz(6p-4a)');
+addShift(0,27,'Wentworth(6a-2p)'); addShift(0,27,'Caldwell(10a-6p)'); addShift(0,27,'Darabon(6a-10a)'); addShift(0,27,'Woodrow(2p-12a)'); addShift(0,27,'Bombard(6p-6a)'); addShift(0,27,'Morrill(6p-6a)');
+addShift(0,28,'Wentworth(6a-2p)'); addShift(0,28,'Caldwell(8a-6p)'); addShift(0,28,'Morrill(6p-4a)'); addShift(0,28,'Bombard(6p-6a)');
+addShift(0,29,'Wentworth(6a-2p)'); addShift(0,29,'Caldwell(8a-6p)'); addShift(0,29,'Meyers(4p-4a)');
+addShift(0,30,'Caldwell(6a-6p)'); addShift(0,30,'Woodrow(6p-6a)'); addShift(0,30,'Meyers(2p-2a)');
+addShift(0,31,'Caldwell(6a-6p)'); addShift(0,31,'Meyers(2p-2a)'); addShift(0,31,'Volz(6p-6a)');
 
-// ---- JUNE (mi=1) ----
-addShift(1,1,'Darabon(6a-6p)'); addShift(1,1,'Woodrow(4p-4a)'); addShift(1,1,'A: Bombard(6p-6a)'); addShift(1,1,'A: Morrill(6p-4a)');
-addShift(1,2,'Darabon(6a-6p)'); addShift(1,2,'Woodrow(4p-2a)'); addShift(1,2,'A: Bombard(6p-4a)'); addShift(1,2,'A: Morrill(6p-6a)');
-addShift(1,3,'B: Wentworth(6a-2p)'); addShift(1,3,'Darabon(6a-10a)'); addShift(1,3,'B: Caldwell(10a-6p)'); addShift(1,3,'C: Meyers(2p-2a)'); addShift(1,3,'A: Volz(6p-6a)'); addShift(1,3,'A: Ladison(6p-6a)');
-addShift(1,4,'B: Wentworth(6a-2p)'); addShift(1,4,'B: Caldwell(8a-6p)'); addShift(1,4,'C: Meyers(2p-2a)'); addShift(1,4,'A: Ladison(6p-6a)');
-addShift(1,5,'Wentwoth(6a-2p)'); addShift(1,5,'B: Caldwell(8a-6p)'); addShift(1,5,'A: Bombard(6p-6a)');
-addShift(1,6,'Woodrow(6a-6p)'); addShift(1,6,'A: Bombard(6p-6a)'); addShift(1,6,'A: Morrill(6p-6a)');
-addShift(1,7,'Woodrow(6a-6p)'); addShift(1,7,'A: Morrill(6p-6a)'); addShift(1,7,'A: Bombard(6p-4a)');
-addShift(1,8,'Darabon(6a-2p)'); addShift(1,8,'C: Meyers(2p-12a)'); addShift(1,8,'A: Volz(6p-6a)'); addShift(1,8,'A: Ladison(6p-4a)');
-addShift(1,9,'Darabon(6a-2p)'); addShift(1,9,'C: Meyers(2p-12a)'); addShift(1,9,'A: Ladison(6p-6a)');
-addShift(1,10,'B: Wentworth(6a-2p)'); addShift(1,10,'Darabon(6a-10a)'); addShift(1,10,'B: Caldwell(10a-6p)'); addShift(1,10,'Woodrow(2p-4a)'); addShift(1,10,'A: Bombard(6p-6a)'); addShift(1,10,'A: Morrill(6p-6a)');
-addShift(1,11,'Wentworth(6a-2p)'); addShift(1,11,'B: Caldwell(8a-6p)'); addShift(1,11,'Woodrow(2p-4a)'); addShift(1,11,'Morrill(6p-2a)'); addShift(1,11,'A: Bombard(6p-6a)');
-addShift(1,12,'Wentworth(6a-2p)'); addShift(1,12,'B: Caldwell(8a-6p)'); addShift(1,12,'C: Meyers(4p-4a)'); addShift(1,12,'A: Ladison(6p-6a)');
-addShift(1,13,'B: Caldwell(6a-6p)'); addShift(1,13,'A: Ladison(6p-6a)');
-addShift(1,14,'B: Caldwell(6a-6p)'); addShift(1,14,'A: Volz(6p-6a)'); addShift(1,14,'A: Ladison(6p-4a)');
-addShift(1,15,'Darabon(6a-6p)'); addShift(1,15,'Woodrow(2p-3a)'); addShift(1,15,'A: Bombard(6p-6a)');
-addShift(1,16,'Darabon(6a-6p)'); addShift(1,16,'Woodrow(2p-3a)'); addShift(1,16,'A: Bombard(6p-4a)'); addShift(1,16,'A: Morrill(6p-6a)');
-addShift(1,17,'B: Wentworth(6a-2p)'); addShift(1,17,'Darabon(6a-10a)'); addShift(1,17,'B: Caldwell(10a-6p)'); addShift(1,17,'C: Meyers(2p-2a)'); addShift(1,17,'A: Volz(6p-6a)'); addShift(1,17,'A: Ladison(6p-6a)');
-addShift(1,18,'B: Wentworth(6a-2p)'); addShift(1,18,'B: Caldwell(8a-6p)'); addShift(1,18,'C: Meyers(2p-2a)'); addShift(1,18,'A: Ladison(6p-6a)');
-addShift(1,19,'B: Caldwell(8a-6p)'); addShift(1,19,'Woodrow(2p-4a)'); addShift(1,19,'A: Bombard(6p-6a)'); addShift(1,19,'A: Morrill(6p-6a)');
-addShift(1,20,'Woodrow(6a-6p)'); addShift(1,20,'A: Bombard(6p-6a)'); addShift(1,20,'A: Morrill(6p-6a)');
-addShift(1,21,'Woodrow(6a-6p)'); addShift(1,21,'A: Morrill(6p-6a)'); addShift(1,21,'A: Bombard(6p-6a)');
-addShift(1,22,'Darabon(6a-6p)'); addShift(1,22,'Woodrow(2p-4a)'); addShift(1,22,'C: Meyers(2p-12a)'); addShift(1,22,'A: Volz(6p-6a)'); addShift(1,22,'A: Ladison(6p-4a)');
-addShift(1,23,'Darabon(6a-6p)'); addShift(1,23,'Woodrow(2p-4a)'); addShift(1,23,'C: Meyers(2p-12a)'); addShift(1,23,'A: Ladison(6p-6a)');
-addShift(1,24,'B: Wentworth(6a-2p)'); addShift(1,24,'Darabon(6a-10a)'); addShift(1,24,'B: Caldwell(10a-6p)'); addShift(1,24,'A: Bombard(6p-6a)'); addShift(1,24,'A: Morrill(6p-6a)');
-addShift(1,25,'Wentworth(6a-2p)'); addShift(1,25,'B: Caldwell(8a-6p)'); addShift(1,25,'Morrill(6p-4a)'); addShift(1,25,'A: Bombard(6p-6a)');
-addShift(1,26,'Wentworth(6a-2p)'); addShift(1,26,'B: Caldwell(8a-6p)'); addShift(1,26,'C: Meyers(4p-4a)'); addShift(1,26,'A: Ladison(6p-6a)');
-addShift(1,27,'B: Caldwell(6a-6p)'); addShift(1,27,'A: Ladison(6p-6a)');
-addShift(1,28,'B: Caldwell(6a-6p)'); addShift(1,28,'C: Meyers(2p-2a)'); addShift(1,28,'A: Volz(6p-6a)'); addShift(1,28,'A: Ladison(6p-4a)');
-addShift(1,29,'Darabon(6a-6p)'); addShift(1,29,'Woodrow(2p-10p)'); addShift(1,29,'A: Bombard(6p-6a)'); addShift(1,29,'A: Morrill(6p-4a)');
-addShift(1,30,'Darabon(6a-6p)'); addShift(1,30,'Woodrow(2p-12a)'); addShift(1,30,'A: Bombard(6p-4a)'); addShift(1,30,'A: Morrill(6p-6a)');
+// ---- JUNE ----
+addShift(1,1,'Darabon(6a-6p)'); addShift(1,1,'Woodrow(4p-4a)'); addShift(1,1,'Bombard(6p-6a)'); addShift(1,1,'Morrill(6p-4a)');
+addShift(1,2,'Darabon(6a-6p)'); addShift(1,2,'Woodrow(4p-2a)'); addShift(1,2,'Bombard(6p-4a)'); addShift(1,2,'Morrill(6p-6a)');
+addShift(1,3,'Wentworth(6a-2p)'); addShift(1,3,'Darabon(6a-10a)'); addShift(1,3,'Caldwell(10a-6p)'); addShift(1,3,'Meyers(2p-2a)'); addShift(1,3,'Volz(6p-6a)'); addShift(1,3,'Ladison(6p-6a)');
+addShift(1,4,'Wentworth(6a-2p)'); addShift(1,4,'Caldwell(8a-6p)'); addShift(1,4,'Meyers(2p-2a)'); addShift(1,4,'Ladison(6p-6a)');
+addShift(1,5,'Wentworth(6a-2p)'); addShift(1,5,'Caldwell(8a-6p)'); addShift(1,5,'Bombard(6p-6a)');
+addShift(1,6,'Woodrow(6a-6p)'); addShift(1,6,'Bombard(6p-6a)'); addShift(1,6,'Morrill(6p-6a)');
+addShift(1,7,'Woodrow(6a-6p)'); addShift(1,7,'Morrill(6p-6a)'); addShift(1,7,'Bombard(6p-4a)');
+addShift(1,8,'Darabon(6a-2p)'); addShift(1,8,'Meyers(2p-12a)'); addShift(1,8,'Volz(6p-6a)'); addShift(1,8,'Ladison(6p-4a)');
+addShift(1,9,'Darabon(6a-2p)'); addShift(1,9,'Meyers(2p-12a)'); addShift(1,9,'Ladison(6p-6a)');
+addShift(1,10,'Wentworth(6a-2p)'); addShift(1,10,'Darabon(6a-10a)'); addShift(1,10,'Caldwell(10a-6p)'); addShift(1,10,'Woodrow(2p-4a)'); addShift(1,10,'Bombard(6p-6a)'); addShift(1,10,'Morrill(6p-6a)');
+addShift(1,11,'Wentworth(6a-2p)'); addShift(1,11,'Caldwell(8a-6p)'); addShift(1,11,'Woodrow(2p-4a)'); addShift(1,11,'Morrill(6p-2a)'); addShift(1,11,'Bombard(6p-6a)');
+addShift(1,12,'Wentworth(6a-2p)'); addShift(1,12,'Caldwell(8a-6p)'); addShift(1,12,'Meyers(4p-4a)'); addShift(1,12,'Ladison(6p-6a)');
+addShift(1,13,'Caldwell(6a-6p)'); addShift(1,13,'Ladison(6p-6a)');
+addShift(1,14,'Caldwell(6a-6p)'); addShift(1,14,'Volz(6p-6a)'); addShift(1,14,'Ladison(6p-4a)');
+addShift(1,15,'Darabon(6a-6p)'); addShift(1,15,'Woodrow(2p-3a)'); addShift(1,15,'Bombard(6p-6a)');
+addShift(1,16,'Darabon(6a-6p)'); addShift(1,16,'Woodrow(2p-3a)'); addShift(1,16,'Bombard(6p-4a)'); addShift(1,16,'Morrill(6p-6a)');
+addShift(1,17,'Wentworth(6a-2p)'); addShift(1,17,'Darabon(6a-10a)'); addShift(1,17,'Caldwell(10a-6p)'); addShift(1,17,'Meyers(2p-2a)'); addShift(1,17,'Volz(6p-6a)'); addShift(1,17,'Ladison(6p-6a)');
+addShift(1,18,'Wentworth(6a-2p)'); addShift(1,18,'Caldwell(8a-6p)'); addShift(1,18,'Meyers(2p-2a)'); addShift(1,18,'Ladison(6p-6a)');
+addShift(1,19,'Caldwell(8a-6p)'); addShift(1,19,'Woodrow(2p-4a)'); addShift(1,19,'Bombard(6p-6a)'); addShift(1,19,'Morrill(6p-6a)');
+addShift(1,20,'Woodrow(6a-6p)'); addShift(1,20,'Bombard(6p-6a)'); addShift(1,20,'Morrill(6p-6a)');
+addShift(1,21,'Woodrow(6a-6p)'); addShift(1,21,'Morrill(6p-6a)'); addShift(1,21,'Bombard(6p-6a)');
+addShift(1,22,'Darabon(6a-6p)'); addShift(1,22,'Woodrow(2p-4a)'); addShift(1,22,'Meyers(2p-12a)'); addShift(1,22,'Volz(6p-6a)'); addShift(1,22,'Ladison(6p-4a)');
+addShift(1,23,'Darabon(6a-6p)'); addShift(1,23,'Woodrow(2p-4a)'); addShift(1,23,'Meyers(2p-12a)'); addShift(1,23,'Ladison(6p-6a)');
+addShift(1,24,'Wentworth(6a-2p)'); addShift(1,24,'Darabon(6a-10a)'); addShift(1,24,'Caldwell(10a-6p)'); addShift(1,24,'Bombard(6p-6a)'); addShift(1,24,'Morrill(6p-6a)');
+addShift(1,25,'Wentworth(6a-2p)'); addShift(1,25,'Caldwell(8a-6p)'); addShift(1,25,'Morrill(6p-4a)'); addShift(1,25,'Bombard(6p-6a)');
+addShift(1,26,'Wentworth(6a-2p)'); addShift(1,26,'Caldwell(8a-6p)'); addShift(1,26,'Meyers(4p-4a)'); addShift(1,26,'Ladison(6p-6a)');
+addShift(1,27,'Caldwell(6a-6p)'); addShift(1,27,'Ladison(6p-6a)');
+addShift(1,28,'Caldwell(6a-6p)'); addShift(1,28,'Meyers(2p-2a)'); addShift(1,28,'Volz(6p-6a)'); addShift(1,28,'Ladison(6p-4a)');
+addShift(1,29,'Darabon(6a-6p)'); addShift(1,29,'Woodrow(2p-10p)'); addShift(1,29,'Bombard(6p-6a)'); addShift(1,29,'Morrill(6p-4a)');
+addShift(1,30,'Darabon(6a-6p)'); addShift(1,30,'Woodrow(2p-12a)'); addShift(1,30,'Bombard(6p-4a)'); addShift(1,30,'Morrill(6p-6a)');
 
-// ---- JULY (mi=2) ----
-addShift(2,1,'Darabon(6a-10a)'); addShift(2,1,'B: Caldwell(10a-6p)'); addShift(2,1,'C: Meyers(2p-2a)'); addShift(2,1,'A: Volz(6p-6a)'); addShift(2,1,'A: Ladison(6p-6a)');
-addShift(2,2,'B: Caldwell(8a-6p)'); addShift(2,2,'C: Meyers(2p-2a)'); addShift(2,2,'A: Volz(6p-6a)'); addShift(2,2,'A: Ladison(6p-6a)');
-addShift(2,3,'B: Caldwell(8a-6p)'); addShift(2,3,'Woodrow(2p-4a)'); addShift(2,3,'A: Bombard(6p-6a)'); addShift(2,3,'A: Morrill(6p-6a)');
-addShift(2,4,'Woodrow(4p-4a)'); addShift(2,4,'A: Bombard(6p-6a)'); addShift(2,4,'A: Morrill(6p-6a)');
-addShift(2,5,'Darabon(6a-6p)'); addShift(2,5,'Woodrow(2p-2a)'); addShift(2,5,'A: Morrill(6p-6a)'); addShift(2,5,'A: Bombard(6p-4a)');
-addShift(2,6,'B: Wentworth(6a-2p)'); addShift(2,6,'Darabon(6a-6p)'); addShift(2,6,'C: Meyers(2p-12a)'); addShift(2,6,'A: Volz(6p-6a)'); addShift(2,6,'A: Ladison(6p-4a)');
-addShift(2,7,'B: Wentworth(6a-2p)'); addShift(2,7,'Darabon(6a-6p)'); addShift(2,7,'C: Meyers(2p-12a)'); addShift(2,7,'A: Ladison(6p-6a)');
-addShift(2,8,'B: Wentworth(6a-2p)'); addShift(2,8,'Darabon(6a-10a)'); addShift(2,8,'B: Caldwell(10a-6p)'); addShift(2,8,'Woodrow(2p-2a)'); addShift(2,8,'A: Bombard(6p-6a)'); addShift(2,8,'A: Morrill(6p-6a)');
-addShift(2,9,'Wentworth(6a-2p)'); addShift(2,9,'B: Caldwell(8a-6p)'); addShift(2,9,'Woodrow(2p-2a)'); addShift(2,9,'Morrill(6p-4a)'); addShift(2,9,'A: Bombard(6p-6a)');
-addShift(2,10,'Wentworth(6a-2p)'); addShift(2,10,'B: Caldwell(8a-6p)'); addShift(2,10,'C: Meyers(4p-4a)'); addShift(2,10,'A: Volz(6p-6a)'); addShift(2,10,'A: Ladison(6p-6a)');
-addShift(2,11,'B: Caldwell(6a-6p)'); addShift(2,11,'C: Meyers(4p-4a)'); addShift(2,11,'A: Ladison(6p-6a)');
-addShift(2,12,'B: Caldwell(6a-6p)'); addShift(2,12,'C: Meyers(2p-2a)'); addShift(2,12,'A: Ladison(6p-4a)');
-addShift(2,13,'B: Wentworth(6a-2p)'); addShift(2,13,'Darabon(6a-6p)'); addShift(2,13,'Woodrow(2p-10p)'); addShift(2,13,'A: Bombard(6p-6a)'); addShift(2,13,'A: Morrill(6p-4a)');
-addShift(2,14,'Wentworth(6a-2p)'); addShift(2,14,'Darabon(6a-6p)'); addShift(2,14,'Woodrow(2p-12a)'); addShift(2,14,'A: Bombard(6p-4a)'); addShift(2,14,'A: Morrill(6p-6a)');
-addShift(2,15,'B: Wentworth(6a-2p)'); addShift(2,15,'Darabon(6a-10a)'); addShift(2,15,'B: Caldwell(10a-6p)'); addShift(2,15,'C: Meyers(2p-2a)'); addShift(2,15,'A: Ladison(6p-6a)');
-addShift(2,16,'B: Caldwell(8a-6p)'); addShift(2,16,'C: Meyers(2p-2a)'); addShift(2,16,'A: Ladison(6p-6a)');
-addShift(2,17,'B: Caldwell(8a-6p)'); addShift(2,17,'Woodrow(2p-4a)'); addShift(2,17,'A: Bombard(6p-6a)'); addShift(2,17,'A: Morrill(6p-6a)');
-addShift(2,18,'Darabon(6a-6p)'); addShift(2,18,'Woodrow(4p-4a)'); addShift(2,18,'A: Bombard(6p-6a)'); addShift(2,18,'Morrill(6p-6a)');
-addShift(2,19,'Darabon(6a-6p)'); addShift(2,19,'Woodrow(2p-2a)'); addShift(2,19,'A: Morrill(6p-6a)'); addShift(2,19,'A: Bombard(6p-4a)');
-addShift(2,20,'Darabon(6a-6p)'); addShift(2,20,'C: Meyers(2p-12a)'); addShift(2,20,'A: Volz(6p-6a)'); addShift(2,20,'A: Ladison(6p-4a)');
-addShift(2,21,'B: Wentworth(6a-2p)'); addShift(2,21,'Darabon(6a-6p)'); addShift(2,21,'C: Meyers(2p-12a)'); addShift(2,21,'A: Ladison(6p-6a)');
-addShift(2,22,'B: Wentworth(6a-2p)'); addShift(2,22,'Darabon(6a-10a)'); addShift(2,22,'B: Caldwell(10a-6p)'); addShift(2,22,'Woodrow(2p-2a)'); addShift(2,22,'A: Bombard(6p-6a)'); addShift(2,22,'A: Morrill(6p-6a)');
-addShift(2,23,'Wentworth(6a-2p)'); addShift(2,23,'B: Caldwell(8a-6p)'); addShift(2,23,'Woodrow(2p-2a)'); addShift(2,23,'Morrill(6p-4a)'); addShift(2,23,'A: Bombard(6p-6a)');
-addShift(2,24,'Wentworth(6a-2p)'); addShift(2,24,'B: Caldwell(8a-6p)'); addShift(2,24,'C: Meyers(4p-4a)'); addShift(2,24,'A: Volz(6p-6a)'); addShift(2,24,'A: Ladison(6p-6a)');
-addShift(2,25,'B: Caldwell(6a-6p)'); addShift(2,25,'C: Meyers(4p-4a)'); addShift(2,25,'A: Volz(6p-6a)'); addShift(2,25,'A: Ladison(6p-6a)');
-addShift(2,26,'B: Caldwell(6a-6p)'); addShift(2,26,'C: Meyers(2p-2a)'); addShift(2,26,'A: Volz(6p-6a)'); addShift(2,26,'A: Ladison(6p-4a)');
-addShift(2,27,'B: Wentworth(6a-2p)'); addShift(2,27,'Darabon(6a-6p)'); addShift(2,27,'Woodrow(2p-10p)'); addShift(2,27,'A: Bombard(6p-6a)'); addShift(2,27,'A: Morrill(6p-4a)');
-addShift(2,28,'Wentworth(6a-2p)'); addShift(2,28,'Darabon(6a-6p)'); addShift(2,28,'Woodrow(2p-12a)'); addShift(2,28,'A: Bombard(6p-4a)'); addShift(2,28,'A: Morrill(6p-6a)');
-addShift(2,29,'B: Wentworth(6a-2p)'); addShift(2,29,'Darabon(6a-10a)'); addShift(2,29,'B: Caldwell(10a-6p)'); addShift(2,29,'C: Meyers(2p-2a)'); addShift(2,29,'A: Volz(6p-6a)'); addShift(2,29,'A: Ladison(6p-6a)');
-addShift(2,30,'B: Wentworth(6a-2p)'); addShift(2,30,'B: Caldwell(8a-6p)'); addShift(2,30,'C: Meyers(2p-2a)'); addShift(2,30,'A: Volz(6p-4a)'); addShift(2,30,'A: Ladison(6p-6a)');
-addShift(2,31,'Wentworth(6a-2p)'); addShift(2,31,'B: Caldwell(8a-6p)'); addShift(2,31,'Woodrow(2p-4a)'); addShift(2,31,'A: Bombard(6p-6a)'); addShift(2,31,'A: Morrill(6p-6a)');
+// ---- JULY ----
+addShift(2,1,'Darabon(6a-10a)'); addShift(2,1,'Caldwell(10a-6p)'); addShift(2,1,'Meyers(2p-2a)'); addShift(2,1,'Volz(6p-6a)'); addShift(2,1,'Ladison(6p-6a)');
+addShift(2,2,'Caldwell(8a-6p)'); addShift(2,2,'Meyers(2p-2a)'); addShift(2,2,'Volz(6p-6a)'); addShift(2,2,'Ladison(6p-6a)');
+addShift(2,3,'Caldwell(8a-6p)'); addShift(2,3,'Woodrow(2p-4a)'); addShift(2,3,'Bombard(6p-6a)'); addShift(2,3,'Morrill(6p-6a)');
+addShift(2,4,'Woodrow(4p-4a)'); addShift(2,4,'Bombard(6p-6a)'); addShift(2,4,'Morrill(6p-6a)');
+addShift(2,5,'Darabon(6a-6p)'); addShift(2,5,'Woodrow(2p-2a)'); addShift(2,5,'Morrill(6p-6a)'); addShift(2,5,'Bombard(6p-4a)');
+addShift(2,6,'Wentworth(6a-2p)'); addShift(2,6,'Darabon(6a-6p)'); addShift(2,6,'Meyers(2p-12a)'); addShift(2,6,'Volz(6p-6a)'); addShift(2,6,'Ladison(6p-4a)');
+addShift(2,7,'Wentworth(6a-2p)'); addShift(2,7,'Darabon(6a-6p)'); addShift(2,7,'Meyers(2p-12a)'); addShift(2,7,'Ladison(6p-6a)');
+addShift(2,8,'Wentworth(6a-2p)'); addShift(2,8,'Darabon(6a-10a)'); addShift(2,8,'Caldwell(10a-6p)'); addShift(2,8,'Woodrow(2p-2a)'); addShift(2,8,'Bombard(6p-6a)'); addShift(2,8,'Morrill(6p-6a)');
+addShift(2,9,'Wentworth(6a-2p)'); addShift(2,9,'Caldwell(8a-6p)'); addShift(2,9,'Woodrow(2p-2a)'); addShift(2,9,'Morrill(6p-4a)'); addShift(2,9,'Bombard(6p-6a)');
+addShift(2,10,'Wentworth(6a-2p)'); addShift(2,10,'Caldwell(8a-6p)'); addShift(2,10,'Meyers(4p-4a)'); addShift(2,10,'Volz(6p-6a)'); addShift(2,10,'Ladison(6p-6a)');
+addShift(2,11,'Caldwell(6a-6p)'); addShift(2,11,'Meyers(4p-4a)'); addShift(2,11,'Ladison(6p-6a)');
+addShift(2,12,'Caldwell(6a-6p)'); addShift(2,12,'Meyers(2p-2a)'); addShift(2,12,'Ladison(6p-4a)');
+addShift(2,13,'Wentworth(6a-2p)'); addShift(2,13,'Darabon(6a-6p)'); addShift(2,13,'Woodrow(2p-10p)'); addShift(2,13,'Bombard(6p-6a)'); addShift(2,13,'Morrill(6p-4a)');
+addShift(2,14,'Wentworth(6a-2p)'); addShift(2,14,'Darabon(6a-6p)'); addShift(2,14,'Woodrow(2p-12a)'); addShift(2,14,'Bombard(6p-4a)'); addShift(2,14,'Morrill(6p-6a)');
+addShift(2,15,'Wentworth(6a-2p)'); addShift(2,15,'Darabon(6a-10a)'); addShift(2,15,'Caldwell(10a-6p)'); addShift(2,15,'Meyers(2p-2a)'); addShift(2,15,'Ladison(6p-6a)');
+addShift(2,16,'Caldwell(8a-6p)'); addShift(2,16,'Meyers(2p-2a)'); addShift(2,16,'Ladison(6p-6a)');
+addShift(2,17,'Caldwell(8a-6p)'); addShift(2,17,'Woodrow(2p-4a)'); addShift(2,17,'Bombard(6p-6a)'); addShift(2,17,'Morrill(6p-6a)');
+addShift(2,18,'Darabon(6a-6p)'); addShift(2,18,'Woodrow(4p-4a)'); addShift(2,18,'Bombard(6p-6a)'); addShift(2,18,'Morrill(6p-6a)');
+addShift(2,19,'Darabon(6a-6p)'); addShift(2,19,'Woodrow(2p-2a)'); addShift(2,19,'Morrill(6p-6a)'); addShift(2,19,'Bombard(6p-4a)');
+addShift(2,20,'Darabon(6a-6p)'); addShift(2,20,'Meyers(2p-12a)'); addShift(2,20,'Volz(6p-6a)'); addShift(2,20,'Ladison(6p-4a)');
+addShift(2,21,'Wentworth(6a-2p)'); addShift(2,21,'Darabon(6a-6p)'); addShift(2,21,'Meyers(2p-12a)'); addShift(2,21,'Ladison(6p-6a)');
+addShift(2,22,'Wentworth(6a-2p)'); addShift(2,22,'Darabon(6a-10a)'); addShift(2,22,'Caldwell(10a-6p)'); addShift(2,22,'Woodrow(2p-2a)'); addShift(2,22,'Bombard(6p-6a)'); addShift(2,22,'Morrill(6p-6a)');
+addShift(2,23,'Wentworth(6a-2p)'); addShift(2,23,'Caldwell(8a-6p)'); addShift(2,23,'Woodrow(2p-2a)'); addShift(2,23,'Morrill(6p-4a)'); addShift(2,23,'Bombard(6p-6a)');
+addShift(2,24,'Wentworth(6a-2p)'); addShift(2,24,'Caldwell(8a-6p)'); addShift(2,24,'Meyers(4p-4a)'); addShift(2,24,'Volz(6p-6a)'); addShift(2,24,'Ladison(6p-6a)');
+addShift(2,25,'Caldwell(6a-6p)'); addShift(2,25,'Meyers(4p-4a)'); addShift(2,25,'Volz(6p-6a)'); addShift(2,25,'Ladison(6p-6a)');
+addShift(2,26,'Caldwell(6a-6p)'); addShift(2,26,'Meyers(2p-2a)'); addShift(2,26,'Volz(6p-6a)'); addShift(2,26,'Ladison(6p-4a)');
+addShift(2,27,'Wentworth(6a-2p)'); addShift(2,27,'Darabon(6a-6p)'); addShift(2,27,'Woodrow(2p-10p)'); addShift(2,27,'Bombard(6p-6a)'); addShift(2,27,'Morrill(6p-4a)');
+addShift(2,28,'Wentworth(6a-2p)'); addShift(2,28,'Darabon(6a-6p)'); addShift(2,28,'Woodrow(2p-12a)'); addShift(2,28,'Bombard(6p-4a)'); addShift(2,28,'Morrill(6p-6a)');
+addShift(2,29,'Wentworth(6a-2p)'); addShift(2,29,'Darabon(6a-10a)'); addShift(2,29,'Caldwell(10a-6p)'); addShift(2,29,'Meyers(2p-2a)'); addShift(2,29,'Volz(6p-6a)'); addShift(2,29,'Ladison(6p-6a)');
+addShift(2,30,'Wentworth(6a-2p)'); addShift(2,30,'Caldwell(8a-6p)'); addShift(2,30,'Meyers(2p-2a)'); addShift(2,30,'Volz(6p-4a)'); addShift(2,30,'Ladison(6p-6a)');
+addShift(2,31,'Wentworth(6a-2p)'); addShift(2,31,'Caldwell(8a-6p)'); addShift(2,31,'Woodrow(2p-4a)'); addShift(2,31,'Bombard(6p-6a)'); addShift(2,31,'Morrill(6p-6a)');
 
-// ---- AUGUST (mi=3) ----
-addShift(3,1,'Darabon(6a-6p)'); addShift(3,1,'Woodrow(4p-4a)'); addShift(3,1,'C: Darabon(4p-4a)'); addShift(3,1,'A: Bombard(6p-6a)'); addShift(3,1,'Morrill(6p-6a)');
-addShift(3,2,'Darabon(6a-6p)'); addShift(3,2,'Woodrow(2p-2a)'); addShift(3,2,'A: Morrill(6p-6a)'); addShift(3,2,'A: Bombard(6p-4a)');
-addShift(3,3,'B: Wentworth(6a-2p)'); addShift(3,3,'Darabon(6a-6p)'); addShift(3,3,'C: Meyers(2p-12a)'); addShift(3,3,'A: Volz(6p-6a)'); addShift(3,3,'A: Ladison(6p-4a)');
-addShift(3,4,'B: Wentworth(6a-2p)'); addShift(3,4,'Darabon(6a-6p)'); addShift(3,4,'C: Meyers(2p-12a)'); addShift(3,4,'A: Volz(6p-4a)'); addShift(3,4,'A: Ladison(6p-6a)');
-addShift(3,5,'B: Wentworth(6a-2p)'); addShift(3,5,'Darabon(6a-10a)'); addShift(3,5,'B: Caldwell(10a-6p)'); addShift(3,5,'Woodrow(2p-2a)'); addShift(3,5,'A: Bombard(6p-6a)'); addShift(3,5,'A: Morrill(6p-6a)');
-addShift(3,6,'Wentworth(6a-2p)'); addShift(3,6,'B: Caldwell(8a-6p)'); addShift(3,6,'Woodrow(2p-2a)'); addShift(3,6,'Morrill(6p-4a)'); addShift(3,6,'A: Bombard(6p-6a)');
-addShift(3,7,'Wentworth(6a-2p)'); addShift(3,7,'B: Caldwell(8a-6p)'); addShift(3,7,'A: Volz(6p-6a)'); addShift(3,7,'A: Ladison(6p-6a)');
-addShift(3,8,'B: Caldwell(6a-6p)'); addShift(3,8,'A: Volz(6p-6a)'); addShift(3,8,'A: Ladison(6p-6a)');
-addShift(3,9,'B: Caldwell(6a-6p)'); addShift(3,9,'A: Volz(6p-6a)'); addShift(3,9,'A: Ladison(6p-4a)');
-addShift(3,10,'B: Wentworth(6a-2p)'); addShift(3,10,'Darabon(6a-6p)'); addShift(3,10,'Woodrow(2p-10a)'); addShift(3,10,'A: Bombard(6p-6a)'); addShift(3,10,'A: Morrill(6p-4a)');
-addShift(3,11,'Wentworth(6a-2p)'); addShift(3,11,'Darabon(6a-6p)'); addShift(3,11,'Woodrow(2p-12a)'); addShift(3,11,'A: Bombard(6p-4a)'); addShift(3,11,'A: Morrill(6p-6a)');
-addShift(3,12,'B: Wentworth(6a-2p)'); addShift(3,12,'Darabon(6a-10a)'); addShift(3,12,'B: Caldwell(10a-6p)'); addShift(3,12,'A: Volz(6p-6a)'); addShift(3,12,'A: Ladison(6p-6a)');
-addShift(3,13,'B: Wentworth(6a-2p)'); addShift(3,13,'B: Caldwell(8a-6p)'); addShift(3,13,'A: Volz(6p-4a)'); addShift(3,13,'A: Ladison(6p-6a)');
-addShift(3,14,'Wentwoth(6a-2p)'); addShift(3,14,'B: Caldwell(8a-6p)'); addShift(3,14,'Woodrow(2p-4a)'); addShift(3,14,'A: Bombard(6p-6a)'); addShift(3,14,'A: Morrill(6p-6a)');
-addShift(3,15,'Darabon(6a-6p)'); addShift(3,15,'Woodrow(4p-4a)'); addShift(3,15,'A: Bombard(6p-6a)'); addShift(3,15,'Morrill(6p-6a)');
-addShift(3,16,'Darabon(6a-6p)'); addShift(3,16,'Darabon(2p-2a)'); addShift(3,16,'A: Morrill(6p-6a)'); addShift(3,16,'A: Bombard(6p-4a)');
-addShift(3,17,'B: Wentworth(6a-2p)'); addShift(3,17,'B: Simons(8a-2p)'); addShift(3,17,'A: Volz(6p-6a)'); addShift(3,17,'A: Ladison(6p-4a)');
-addShift(3,18,'B: Wentworth(6a-2p)'); addShift(3,18,'B2: Simons(8a-2p)'); addShift(3,18,'Darabon(2p-6p)'); addShift(3,18,'A: Volz(6p-4a)'); addShift(3,18,'A: Ladison(6p-6a)');
-addShift(3,19,'B: Wentworth(6a-2p)'); addShift(3,19,'B: Caldwell(10a-6p)'); addShift(3,19,'B2: Simons(8a-2p)'); addShift(3,19,'C: Darabon(2p-2a)'); addShift(3,19,'A: Bombard(6p-6a)'); addShift(3,19,'A: Morrill(6p-6a)');
-addShift(3,20,'Wentworth(6a-2p)'); addShift(3,20,'B: Caldwell(8a-6p)'); addShift(3,20,'C: Darabon(2p-2a)'); addShift(3,20,'Morrill(6p-4a)'); addShift(3,20,'A: Bombard(6p-6a)');
-addShift(3,21,'Wentworth(6a-2p)'); addShift(3,21,'B: Caldwell(8a-6p)'); addShift(3,21,'A: Volz(6p-6a)'); addShift(3,21,'A: Ladison(6p-6a)');
-addShift(3,22,'B: Caldwell(6a-6p)'); addShift(3,22,'A: Volz(6p-6a)'); addShift(3,22,'A: Ladison(6p-6a)');
-addShift(3,23,'B: Caldwell(6a-6p)'); addShift(3,23,'C: Meyers(2p-2a)'); addShift(3,23,'A: Volz(6p-6a)'); addShift(3,23,'A: Ladison(6p-4a)');
-addShift(3,24,'B: Wentworth(6a-2p)'); addShift(3,24,'B: Simons(8a-2p)'); addShift(3,24,'C: Darabon(2p-10p)'); addShift(3,24,'A: Bombard(6p-6a)'); addShift(3,24,'A: Morrill(6p-4a)');
-addShift(3,25,'Wentworth(6a-2p)'); addShift(3,25,'B2: Simons(8a-4p)'); addShift(3,25,'B: open(10a-6p)'); addShift(3,25,'C: Darabon(2p-12a)'); addShift(3,25,'A: Bombard(6p-4a)'); addShift(3,25,'A: Morrill(6p-6a)');
-addShift(3,26,'B: Wentworth(6a-2p)'); addShift(3,26,'B2: Simons(8a-2p)'); addShift(3,26,'B: Caldwell(10a-6p)'); addShift(3,26,'C: Meyers(2p-2a)'); addShift(3,26,'A: Volz(6p-6a)'); addShift(3,26,'A: Ladison(6p-6a)');
-addShift(3,27,'B: Wentworth(6a-2p)'); addShift(3,27,'B: Caldwell(8a-6p)'); addShift(3,27,'C: Meyers(2p-2a)'); addShift(3,27,'A: Volz(6p-4a)'); addShift(3,27,'A: Ladison(6p-6a)');
-addShift(3,28,'Wentwoth(6a-2p)'); addShift(3,28,'B: Caldwell(8a-6p)'); addShift(3,28,'C: Darabon(2p-4a)'); addShift(3,28,'A: Bombard(6p-6a)'); addShift(3,28,'A: Morrill(6p-6a)');
-addShift(3,29,'B: open(6a-6p)'); addShift(3,29,'C: Darabon(4p-4a)'); addShift(3,29,'A: Bombard(6p-6a)'); addShift(3,29,'Morrill(6p-6a)');
-addShift(3,30,'B: Wilson(6a-6p)'); addShift(3,30,'Darabon(2p-2a)'); addShift(3,30,'A: Morrill(6p-6a)'); addShift(3,30,'A: Bombard(6p-4a)');
-addShift(3,31,'B: Wentworth(6a-2p)'); addShift(3,31,'B: Simons(8a-2p)'); addShift(3,31,'C: Meyers(2p-12a)'); addShift(3,31,'A: Volz(6p-6a)'); addShift(3,31,'A: Ladison(6p-4a)');
+// ---- AUGUST — Darabon to days, Woodrow takes nights ----
+addShift(3,1,'Darabon(6a-6p)'); addShift(3,1,'Woodrow(6p-6a)'); addShift(3,1,'Bombard(6p-6a)'); addShift(3,1,'Morrill(6p-6a)');
+addShift(3,2,'Darabon(6a-6p)'); addShift(3,2,'Woodrow(6p-4a)'); addShift(3,2,'Morrill(6p-6a)'); addShift(3,2,'Bombard(6p-4a)');
+addShift(3,3,'Wentworth(6a-2p)'); addShift(3,3,'Darabon(6a-6p)'); addShift(3,3,'Meyers(2p-12a)'); addShift(3,3,'Volz(6p-6a)'); addShift(3,3,'Ladison(6p-4a)');
+addShift(3,4,'Wentworth(6a-2p)'); addShift(3,4,'Darabon(6a-6p)'); addShift(3,4,'Meyers(2p-12a)'); addShift(3,4,'Volz(6p-4a)'); addShift(3,4,'Ladison(6p-6a)');
+addShift(3,5,'Wentworth(6a-2p)'); addShift(3,5,'Darabon(6a-10a)'); addShift(3,5,'Caldwell(10a-6p)'); addShift(3,5,'Woodrow(6p-6a)'); addShift(3,5,'Bombard(6p-6a)'); addShift(3,5,'Morrill(6p-6a)');
+addShift(3,6,'Wentworth(6a-2p)'); addShift(3,6,'Caldwell(8a-6p)'); addShift(3,6,'Woodrow(6p-4a)'); addShift(3,6,'Morrill(6p-4a)'); addShift(3,6,'Bombard(6p-6a)');
+addShift(3,7,'Wentworth(6a-2p)'); addShift(3,7,'Caldwell(8a-6p)'); addShift(3,7,'Volz(6p-6a)'); addShift(3,7,'Ladison(6p-6a)');
+addShift(3,8,'Caldwell(6a-6p)'); addShift(3,8,'Volz(6p-6a)'); addShift(3,8,'Ladison(6p-6a)');
+addShift(3,9,'Caldwell(6a-6p)'); addShift(3,9,'Volz(6p-6a)'); addShift(3,9,'Ladison(6p-4a)');
+addShift(3,10,'Wentworth(6a-2p)'); addShift(3,10,'Darabon(6a-6p)'); addShift(3,10,'Woodrow(6p-6a)'); addShift(3,10,'Bombard(6p-6a)'); addShift(3,10,'Morrill(6p-4a)');
+addShift(3,11,'Wentworth(6a-2p)'); addShift(3,11,'Darabon(6a-6p)'); addShift(3,11,'Woodrow(6p-4a)'); addShift(3,11,'Bombard(6p-4a)'); addShift(3,11,'Morrill(6p-6a)');
+addShift(3,12,'Wentworth(6a-2p)'); addShift(3,12,'Darabon(6a-10a)'); addShift(3,12,'Caldwell(10a-6p)'); addShift(3,12,'Volz(6p-6a)'); addShift(3,12,'Ladison(6p-6a)');
+addShift(3,13,'Wentworth(6a-2p)'); addShift(3,13,'Caldwell(8a-6p)'); addShift(3,13,'Volz(6p-4a)'); addShift(3,13,'Ladison(6p-6a)');
+addShift(3,14,'Wentworth(6a-2p)'); addShift(3,14,'Caldwell(8a-6p)'); addShift(3,14,'Woodrow(6p-6a)'); addShift(3,14,'Bombard(6p-6a)'); addShift(3,14,'Morrill(6p-6a)');
+addShift(3,15,'Darabon(6a-6p)'); addShift(3,15,'Woodrow(6p-6a)'); addShift(3,15,'Bombard(6p-6a)'); addShift(3,15,'Morrill(6p-6a)');
+addShift(3,16,'Darabon(6a-6p)'); addShift(3,16,'Woodrow(6p-4a)'); addShift(3,16,'Morrill(6p-6a)'); addShift(3,16,'Bombard(6p-4a)');
+addShift(3,17,'Wentworth(6a-2p)'); addShift(3,17,'Simons(8a-2p)'); addShift(3,17,'Volz(6p-6a)'); addShift(3,17,'Ladison(6p-4a)');
+addShift(3,18,'Wentworth(6a-2p)'); addShift(3,18,'Simons(8a-2p)'); addShift(3,18,'Darabon(2p-6p)'); addShift(3,18,'Volz(6p-4a)'); addShift(3,18,'Ladison(6p-6a)');
+addShift(3,19,'Wentworth(6a-2p)'); addShift(3,19,'Caldwell(10a-6p)'); addShift(3,19,'Simons(8a-2p)'); addShift(3,19,'Woodrow(6p-6a)'); addShift(3,19,'Bombard(6p-6a)'); addShift(3,19,'Morrill(6p-6a)');
+addShift(3,20,'Wentworth(6a-2p)'); addShift(3,20,'Caldwell(8a-6p)'); addShift(3,20,'Woodrow(6p-4a)'); addShift(3,20,'Morrill(6p-4a)'); addShift(3,20,'Bombard(6p-6a)');
+addShift(3,21,'Wentworth(6a-2p)'); addShift(3,21,'Caldwell(8a-6p)'); addShift(3,21,'Volz(6p-6a)'); addShift(3,21,'Ladison(6p-6a)');
+addShift(3,22,'Caldwell(6a-6p)'); addShift(3,22,'Volz(6p-6a)'); addShift(3,22,'Ladison(6p-6a)');
+addShift(3,23,'Caldwell(6a-6p)'); addShift(3,23,'Meyers(2p-2a)'); addShift(3,23,'Volz(6p-6a)'); addShift(3,23,'Ladison(6p-4a)');
+addShift(3,24,'Wentworth(6a-2p)'); addShift(3,24,'Simons(8a-2p)'); addShift(3,24,'Woodrow(6p-6a)'); addShift(3,24,'Bombard(6p-6a)'); addShift(3,24,'Morrill(6p-4a)');
+addShift(3,25,'Wentworth(6a-2p)'); addShift(3,25,'Simons(8a-4p)'); addShift(3,25,'Woodrow(6p-4a)'); addShift(3,25,'Bombard(6p-4a)'); addShift(3,25,'Morrill(6p-6a)');
+addShift(3,26,'Wentworth(6a-2p)'); addShift(3,26,'Simons(8a-2p)'); addShift(3,26,'Caldwell(10a-6p)'); addShift(3,26,'Meyers(2p-2a)'); addShift(3,26,'Volz(6p-6a)'); addShift(3,26,'Ladison(6p-6a)');
+addShift(3,27,'Wentworth(6a-2p)'); addShift(3,27,'Caldwell(8a-6p)'); addShift(3,27,'Meyers(2p-2a)'); addShift(3,27,'Volz(6p-4a)'); addShift(3,27,'Ladison(6p-6a)');
+addShift(3,28,'Wentworth(6a-2p)'); addShift(3,28,'Caldwell(8a-6p)'); addShift(3,28,'Woodrow(6p-6a)'); addShift(3,28,'Bombard(6p-6a)'); addShift(3,28,'Morrill(6p-6a)');
+addShift(3,29,'Woodrow(6p-6a)'); addShift(3,29,'Bombard(6p-6a)'); addShift(3,29,'Morrill(6p-6a)');
+addShift(3,30,'Wilson(6a-6p)'); addShift(3,30,'Woodrow(6p-4a)'); addShift(3,30,'Morrill(6p-6a)'); addShift(3,30,'Bombard(6p-4a)');
+addShift(3,31,'Wentworth(6a-2p)'); addShift(3,31,'Simons(8a-2p)'); addShift(3,31,'Meyers(2p-12a)'); addShift(3,31,'Volz(6p-6a)'); addShift(3,31,'Ladison(6p-4a)');
 
-// ---- SEPTEMBER (mi=4) — Use repeating pattern ----
-const sepPattern = [
-  ['B: Wentworth(6a-2p)','B2: Simons(8a-2p)','C: Meyers(2p-12a)','A: Volz(6p-4a)','A: Ladison(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B: Caldwell(10a-6p)','B2: Simons(8a-2p)','C: Darabon(2p-2a)','A: Bombard(6p-6a)','A: Morrill(6p-6a)'],
-  ['Wentworth(6a-2p)','B: Caldwell(8a-6p)','C: Darabon(2p-2a)','Morrill(6p-4a)','A: Bombard(6p-6a)'],
-  ['Wentworth(6a-2p)','B: Caldwell(8a-6p)','C: Meyers(4p-4a)','A: Volz(6p-6a)','A: Ladison(6p-6a)'],
-  ['B: Caldwell(6a-6p)','C: Meyers(4p-4a)','A: Volz(6p-6a)','A: Ladison(6p-6a)'],
-  ['B: Caldwell(6a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-4a)'],
-  ['B: Wentworth(6a-2p)','B: Simons(8a-2p)','C: Darabon(2p-10p)','A: Bombard(6p-6a)','A: Morrill(6p-4a)'],
+// ---- SEPT–DEC: semester resumes, Darabon back nights ----
+const fallPat=[
+  ['Wentworth(6a-2p)','Simons(8a-2p)','Meyers(2p-12a)','Volz(6p-4a)','Ladison(6p-6a)'],
+  ['Wentworth(6a-2p)','Caldwell(10a-6p)','Simons(8a-2p)','Darabon(6p-6a)','Bombard(6p-6a)','Morrill(6p-6a)'],
+  ['Wentworth(6a-2p)','Caldwell(8a-6p)','Darabon(6p-4a)','Morrill(6p-4a)','Bombard(6p-6a)'],
+  ['Wentworth(6a-2p)','Caldwell(8a-6p)','Meyers(4p-4a)','Volz(6p-6a)','Ladison(6p-6a)'],
+  ['Caldwell(6a-6p)','Meyers(4p-4a)','Volz(6p-6a)','Ladison(6p-6a)'],
+  ['Caldwell(6a-6p)','Meyers(2p-2a)','Volz(6p-6a)','Ladison(6p-4a)'],
+  ['Wentworth(6a-2p)','Simons(8a-2p)','Darabon(6p-6a)','Bombard(6p-6a)','Morrill(6p-4a)'],
 ];
-for (let d=1;d<=30;d++) { const shifts = sepPattern[(d-1)%7]; shifts.forEach(s=>addShift(4,d,s)); }
+[30,31,30,31].forEach((days,idx)=>{
+  const mi=4+idx;
+  for(let d=1;d<=days;d++) fallPat[(d-1)%7].forEach(s=>addShift(mi,d,s));
+});
 
-// ---- OCTOBER (mi=5) ----
-const octPattern = [
-  ['B: Caldwell(6a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-4a)'],
-  ['B: Wentworth(6a-2p)','B: Simons(8a-2p)','C: Darabon(2p-10p)','A: Bombard(6p-6a)','A: Morrill(6p-4a)'],
-  ['Wentworth(6a-2p)','B2: Simons(8a-4p)','C: Darabon(2p-12a)','A: Bombard(6p-4a)','A: Morrill(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B2: Simons(8a-2p)','B: Caldwell(10a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B: Caldwell(8a-6p)','C: Meyers(2p-2a)','A: Volz(6p-4a)','A: Ladison(6p-6a)'],
-  ['Wentwoth(6a-2p)','B: Caldwell(8a-6p)','C: Darabon(2p-4a)','A: Bombard(6p-6a)','A: Morrill(6p-6a)'],
-  ['B: Caldwell(6a-6p)','C: Darabon(4p-4a)','A: Volz(6p-6a)','A: Ladison(6p-6a)'],
-];
-for (let d=1;d<=31;d++) { const shifts = octPattern[(d-1)%7]; shifts.forEach(s=>addShift(5,d,s)); }
-
-// ---- NOVEMBER (mi=6) ----
-const novPattern = [
-  ['B: Caldwell(6a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-4a)'],
-  ['B: Wentworth(6a-2p)','B: Simons(8a-2p)','C: Darabon(2p-10p)','A: Bombard(6p-6a)','A: Morrill(6p-4a)'],
-  ['Wentworth(6a-2p)','B2: Simons(8a-4p)','C: Darabon(2p-12a)','A: Bombard(6p-4a)','A: Morrill(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B2: Simons(8a-2p)','B: Caldwell(10a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B: Caldwell(8a-6p)','C: Meyers(2p-2a)','A: Volz(6p-4a)','A: Ladison(6p-6a)'],
-  ['Wentwoth(6a-2p)','B: Caldwell(8a-6p)','C: Darabon(2p-4a)','A: Bombard(6p-6a)','A: Morrill(6p-6a)'],
-  ['B: Caldwell(6a-6p)','C: Darabon(4p-4a)','A: Bombard(6p-6a)','Morrill(6p-6a)'],
-];
-for (let d=1;d<=30;d++) { const shifts = novPattern[(d-1)%7]; shifts.forEach(s=>addShift(6,d,s)); }
-
-// ---- DECEMBER (mi=7) ----
-const decPattern = [
-  ['B: Caldwell(6a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-4a)'],
-  ['B: Wentworth(6a-2p)','B: Simons(8a-2p)','C: Darabon(2p-10p)','A: Bombard(6p-6a)','A: Morrill(6p-4a)'],
-  ['Wentworth(6a-2p)','B2: Simons(8a-4p)','C: Darabon(2p-12a)','A: Bombard(6p-4a)','A: Morrill(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B2: Simons(8a-2p)','B: Caldwell(10a-6p)','C: Meyers(2p-2a)','A: Volz(6p-6a)','A: Ladison(6p-6a)'],
-  ['B: Wentworth(6a-2p)','B: Caldwell(8a-6p)','C: Meyers(2p-2a)','A: Volz(6p-4a)','A: Ladison(6p-6a)'],
-  ['Wentwoth(6a-2p)','B: Caldwell(8a-6p)','C: Darabon(2p-4a)','A: Bombard(6p-6a)','A: Morrill(6p-6a)'],
-  ['B: Caldwell(6a-6p)','C: Darabon(4p-4a)','A: Bombard(6p-6a)','Morrill(6p-6a)'],
-];
-for (let d=1;d<=31;d++) { const shifts = decPattern[(d-1)%7]; shifts.forEach(s=>addShift(7,d,s)); }
-
-// Special events
-const EVENTS = {
-  '2026-5-1': 'Finals', '2026-5-2':'Finals','2026-5-4':'Finals','2026-5-5':'Finals',
+const EVENTS={
+  '2026-5-1':'Finals','2026-5-2':'Finals','2026-5-4':'Finals','2026-5-5':'Finals',
   '2026-5-7':'Graduate Commencement','2026-5-9':'Undergrad Commencement',
-  '2026-5-25':'Holiday (Memorial Day)', '2026-6-19':'Holiday (Juneteenth)',
+  '2026-5-25':'Holiday (Memorial Day)','2026-6-19':'Holiday (Juneteenth)',
   '2026-7-3':'Holiday','2026-8-20':'New Student Move-In','2026-8-24':'Classes Begin',
-  '2026-11-26':'Holiday (Thanksgiving)','2026-11-27':'Holiday','2026-12-12':'Fall Graduation','2026-12-25':'Holiday (Christmas)'
+  '2026-11-26':'Holiday (Thanksgiving)','2026-11-27':'Holiday',
+  '2026-12-12':'Fall Graduation','2026-12-25':'Holiday (Christmas)'
 };
 
 // =============================================
 // STATE
 // =============================================
-let currentView = 'day';
-let currentMonthIdx = 0; // 0=May
-let currentWeekOffset = 0; // weeks from "current week"
+let currentView='day', currentMonthIdx=0, currentWeekOffset=0;
+const TODAY=new Date();
 
-const TODAY = new Date();
+function todayMonthIdx(){const idx=MONTH_NUMS.indexOf(TODAY.getMonth());return idx>=0?idx:0;}
 
-function todayMonthIdx() {
-  const mn = TODAY.getMonth(); // 0-indexed
-  const idx = MONTH_NUMS.indexOf(mn);
-  return idx >= 0 ? idx : 0;
-}
-
-// Get shifts for a given date
-function getShiftsForDate(year, month0, day) {
-  // month0 is 0-indexed JS month
-  const mi = MONTH_NUMS.indexOf(month0);
-  if (mi < 0 || !RAW[mi] || !RAW[mi][day]) return [];
-  return RAW[mi][day].map(raw => {
-    const parsed = parseShift(raw);
-    if (!parsed) return null;
-    return { ...parsed, type: shiftType(raw), raw };
-  }).filter(Boolean);
+function getShiftsForDate(year,month0,day){
+  const mi=MONTH_NUMS.indexOf(month0);
+  if(mi<0||!RAW[mi]||!RAW[mi][day])return[];
+  return RAW[mi][day].map(raw=>{const p=parseShift(raw);return p?{...p,raw}:null;}).filter(Boolean);
 }
 
 // =============================================
 // CLOCK
 // =============================================
-function updateClock() {
-  const now = new Date();
-  const hm = now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit',hour12:false});
-  const sec = String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('clock-hm').textContent = hm;
-  document.querySelector('.seconds').textContent = ':' + sec;
-  document.getElementById('clock-date').textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'}).toUpperCase();
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clock-hm').textContent=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false});
+  document.querySelector('.seconds').textContent=':'+String(n.getSeconds()).padStart(2,'0');
+  document.getElementById('clock-date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(updateClock,1000); updateClock();
 
 // =============================================
 // VIEW SWITCHING
 // =============================================
-function setView(v) {
-  currentView = v;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => { if(t.textContent.toLowerCase()===v) t.classList.add('active'); });
-  document.getElementById('view-day').classList.toggle('hidden', v!=='day');
-  document.getElementById('view-week').classList.toggle('hidden', v!=='week');
-  document.getElementById('view-month').classList.toggle('hidden', v!=='month');
-  document.getElementById('month-nav').style.display = v==='month' ? 'flex' : 'none';
-  document.getElementById('week-nav').style.display = v==='week' ? 'flex' : 'none';
-  if (v==='day') renderDay();
-  if (v==='week') renderWeek();
-  if (v==='month') renderMonth();
-}
-
-// =============================================
-// WINDOW SELECTOR
-// =============================================
-function setWindow(halfSpan) {
-  currentWindow = halfSpan;
-  const map = { 6: 'win-12', 12: 'win-24', 18: 'win-36', 24: 'win-48', 36: 'win-72' };
-  document.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
-  const target = document.getElementById(map[halfSpan]);
-  if (target) target.classList.add('active');
-  renderDay();
+function setView(v){
+  currentView=v;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>{if(t.textContent.trim().replace(' ✏','').toLowerCase()===v)t.classList.add('active');});
+  document.getElementById('view-day').classList.toggle('hidden',v!=='day');
+  document.getElementById('view-week').classList.toggle('hidden',v!=='week');
+  document.getElementById('view-month').classList.toggle('hidden',v!=='month');
+  document.getElementById('month-nav').style.display=v==='month'?'flex':'none';
+  document.getElementById('week-nav').style.display=v==='week'?'flex':'none';
+  if(v==='day')renderDay();
+  if(v==='week')renderWeek();
+  if(v==='month')renderMonth();
 }
 
 // =============================================
 // DAY VIEW
 // =============================================
-function nowDecimal() {
-  const n = new Date();
-  return n.getHours() + n.getMinutes()/60 + n.getSeconds()/3600;
+let timelineWindow=12;
+
+function setWindow(h){
+  timelineWindow=h;
+  const map={6:'win-12',12:'win-24',18:'win-36',24:'win-48'};
+  Object.values(map).forEach(id=>document.getElementById(id).classList.remove('active'));
+  if(map[h])document.getElementById(map[h]).classList.add('active');
+  renderDay();
 }
 
-function fmtHour(h) {
-  const base = ((h % 24) + 24) % 24;
-  if (base === 0) return '12a';
-  if (base < 12) return base+'a';
-  if (base === 12) return '12p';
-  return (base-12)+'p';
+function nowDecimal(){const n=new Date();return n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;}
+function fmtHour(h){const b=((h%24)+24)%24;if(b===0)return'12a';if(b<12)return b+'a';if(b===12)return'12p';return(b-12)+'p';}
+
+function getShiftsInWindow(nowH,halfSpan){
+  const now=new Date(), results=[], seen=new Set();
+  const dayRange=Math.ceil(halfSpan/24)+1;
+  for(let off=-dayRange;off<=dayRange;off++){
+    const d=new Date(now); d.setDate(d.getDate()+off);
+    getShiftsForDate(d.getFullYear(),d.getMonth(),d.getDate()).forEach(s=>{
+      const as=off*24+s.start, ae=off*24+s.end;
+      if(ae>nowH-halfSpan&&as<nowH+halfSpan){
+        const k=`${s.name}:${Math.round(as*10)}`;
+        if(!seen.has(k)){seen.add(k);results.push({...s,start:as,end:ae});}
+      }
+    });
+  }
+  return results.sort((a,b)=>a.start-b.start);
 }
 
-function renderDay() {
-  const now = new Date();
-  const dayShifts = getShiftsForDate(now.getFullYear(), now.getMonth(), now.getDate());
-  // For overnight context, also look at previous day's shifts
-  const prev = new Date(now); prev.setDate(prev.getDate()-1);
-  const prevShifts = getShiftsForDate(prev.getFullYear(), prev.getMonth(), prev.getDate())
-    .map(s => ({ ...s, start: s.start, end: s.end }))
-    .filter(s => s.end > 24); // overnight into today
+// One row per person, collect all their shifts into that row
+function groupByPerson(shifts){
+  const map=new Map();
+  shifts.forEach(s=>{if(!map.has(s.name))map.set(s.name,[]);map.get(s.name).push(s);});
+  return map;
+}
 
-  const allShifts = [
-    ...prevShifts.map(s => ({ ...s, start: s.start - 24, end: s.end - 24 })), // shift to relative today
-    ...dayShifts
-  ];
+const PERSON_ORDER=['Wentworth','Huckle','Caldwell','Simons','Darabon','Woodrow','Morrill','Bombard','Volz','Meyers','Ladison','Dumas','Wilson'];
 
-  const nowH = nowDecimal();
-  const onDuty = [], arriving = [], leaving = [];
+function renderDay(){
+  const now=new Date(), nowH=nowDecimal();
+  const WINDOW=timelineWindow, SPAN=WINDOW*2;
 
-  allShifts.forEach(s => {
-    const active = s.start <= nowH && s.end > nowH;
-    const soonArrive = s.start > nowH && s.start <= nowH + 2;
-    const soonLeave = active && s.end <= nowH + 1.5;
-
-    if (active) {
-      if (soonLeave) leaving.push(s);
-      else onDuty.push(s);
-    }
-    if (soonArrive) arriving.push(s);
+  // Status cards (tight ±2hr window)
+  const onDuty=[], arriving=[], leaving=[];
+  getShiftsInWindow(nowH,2).forEach(s=>{
+    const active=s.start<=nowH&&s.end>nowH;
+    const soon=s.start>nowH&&s.start<=nowH+2;
+    const leaving_=active&&s.end<=nowH+1.5;
+    if(active){if(leaving_)leaving.push(s);else onDuty.push(s);}
+    if(soon&&!onDuty.find(o=>o.name===s.name))arriving.push(s);
   });
 
-  const mkPills = (arr, cls) => arr.map(s =>
-    `<div class="officer-pill ${cls}">
-      <span>${s.name}</span>
-      <span class="pill-time">${fmtHour(((s.start%24)+24)%24)}–${fmtHour(((s.end%24)+24)%24)}</span>
-    </div>`
-  ).join('') || `<span style="font-family:'Barlow Condensed';color:var(--text-muted);font-size:18px;">None scheduled</span>`;
+  const mkPills=(arr,cls)=>{
+    const seen=new Set();
+    const dd=arr.filter(s=>{if(seen.has(s.name))return false;seen.add(s.name);return true;});
+    return dd.map(s=>{
+      const c=getColor(s.name);
+      return `<div class="officer-pill ${cls}" style="background:${c.bg};border-color:${c.bd};color:${c.tx};">
+        <span>${s.name}</span><span class="pill-time">${fmtHour(s.start)}–${fmtHour(s.end)}</span>
+      </div>`;
+    }).join('')||`<span style="font-family:'Barlow Condensed';color:var(--text-muted);font-size:18px;">None scheduled</span>`;
+  };
+  document.getElementById('day-onduty').innerHTML=mkPills(onDuty,'on-duty');
+  document.getElementById('day-arriving').innerHTML=mkPills(arriving,'arriving');
+  document.getElementById('day-leaving').innerHTML=mkPills(leaving,'leaving');
+  document.getElementById('day-date-label').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
 
-  document.getElementById('day-onduty').innerHTML = mkPills(onDuty, 'on-duty');
-  document.getElementById('day-arriving').innerHTML = mkPills(arriving, 'arriving');
-  document.getElementById('day-leaving').innerHTML = mkPills(leaving, 'leaving');
-
-  // Date label
-  document.getElementById('day-date-label').textContent = now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
-
-  // Timeline — NOW is always at 50% (center). Bars scroll around it.
-  const hoursEl = document.getElementById('timeline-hours');
-  const rowsEl = document.getElementById('timeline-rows');
-
-  const WINDOW = currentWindow; // half-span; controlled by window selector buttons
-  const TOTAL_SPAN = WINDOW * 2;
-
-  // Hours row — mark every 2 hours across the 24hr window
-  const startH = Math.floor(nowH - WINDOW);
-  const hourMarkers = [];
-  for (let h = startH; h <= Math.ceil(nowH + WINDOW); h++) {
-    if (h % 2 !== 0) continue; // only even hours
-    const pct = ((h - nowH) / TOTAL_SPAN + 0.5) * 100;
-    if (pct < -1 || pct > 101) continue;
-    hourMarkers.push(`<div style="position:absolute;left:${pct}%;transform:translateX(-50%);font-family:'DM Mono';font-size:11px;color:var(--text-muted);white-space:nowrap;top:0;">${fmtHour(((h%24)+24)%24)}</div>`);
+  // Hours row
+  const hoursEl=document.getElementById('timeline-hours');
+  const tick=WINDOW<=6?1:WINDOW<=12?2:WINDOW<=18?3:4;
+  const sH=Math.floor(nowH-WINDOW);
+  let markers='';
+  for(let h=sH-1;h<=Math.ceil(nowH+WINDOW)+1;h++){
+    if(h%tick!==0)continue;
+    const pct=((h-nowH)/SPAN+0.5)*100;
+    if(pct<-1||pct>101)continue;
+    const b24=((h%24)+24)%24;
+    const isMid=b24===0&&WINDOW>12;
+    const label=isMid?(()=>{const d=new Date(now);d.setHours(0,0,0,0);d.setTime(d.getTime()+h*3600000);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});})():fmtHour(h);
+    markers+=`<div style="position:absolute;left:${pct}%;transform:translateX(-50%);font-family:'DM Mono';font-size:${isMid?'10px':'11px'};color:${isMid?'var(--accent)':'var(--text-muted)'};white-space:nowrap;top:0;">${label}</div>`;
   }
-  hoursEl.innerHTML = hourMarkers.join('');
+  hoursEl.innerHTML=markers;
 
-  // Build rows — each row is a flex row: [name 160px] + [bar in track]
-  // The track wrapper already has the NOW line at 50%
-  const rowsHTML = allShifts.map(s => {
-    const leftPct = 50 + ((s.start - nowH) / TOTAL_SPAN) * 100;
-    const widthPct = (s.end - s.start) / TOTAL_SPAN * 100;
-    const tc = s.type;
+  // Timeline rows — ONE per person
+  const allShifts=getShiftsInWindow(nowH,WINDOW);
+  const byPerson=groupByPerson(allShifts);
+
+  if(!byPerson.size){
+    document.getElementById('timeline-rows').innerHTML='<div style="color:var(--text-muted);font-family:Barlow Condensed;font-size:20px;padding:20px;">No shifts in this window.</div>';
+    return;
+  }
+
+  const names=[...byPerson.keys()];
+  names.sort((a,b)=>{
+    const ai=PERSON_ORDER.indexOf(a),bi=PERSON_ORDER.indexOf(b);
+    if(ai<0&&bi<0)return a.localeCompare(b);
+    if(ai<0)return 1; if(bi<0)return -1; return ai-bi;
+  });
+
+  document.getElementById('timeline-rows').innerHTML=names.map(name=>{
+    const shifts=byPerson.get(name);
+    const c=getColor(name);
+    const anyActive=shifts.some(s=>s.start<=nowH&&s.end>nowH);
+    const bars=shifts.map(s=>{
+      const lp=50+((s.start-nowH)/SPAN)*100;
+      const wp=(s.end-s.start)/SPAN*100;
+      const active=s.start<=nowH&&s.end>nowH;
+      // Slightly boost opacity for active bars
+      const bg=active?c.bg.replace(/[\d.]+\)$/,'0.72)'):c.bg;
+      return `<div class="timeline-bar" style="left:${lp}%;width:${wp}%;background:${bg};border-left-color:${c.bd};color:${c.tx};opacity:${active?1:0.72};">${fmtHour(s.start)} – ${fmtHour(s.end)}</div>`;
+    }).join('');
+
     return `<div style="display:flex;align-items:center;margin-bottom:10px;">
-      <div class="timeline-name">${s.name}</div>
-      <div style="flex:1;height:36px;position:relative;overflow:hidden;background:rgba(255,255,255,0.02);border-radius:4px;border:1px solid var(--border);">
-        <div class="timeline-bar ${tc}" style="left:${leftPct}%;width:${widthPct}%;">
-          ${fmtHour(((s.start%24)+24)%24)} – ${fmtHour(((s.end%24)+24)%24)}
-        </div>
-        <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:var(--accent2);opacity:0.8;box-shadow:0 0 6px var(--accent2);z-index:10;pointer-events:none;"></div>
+      <div class="timeline-name" style="color:${anyActive?c.bd:'var(--text)'};">${name}</div>
+      <div style="flex:1;height:36px;position:relative;overflow:hidden;background:rgba(255,255,255,0.02);border-radius:4px;border:1px solid ${anyActive?c.bd.replace('#','rgba(').concat(',0.35)').replace(/rgba\(([0-9a-f]{6})/i,'rgba(0x$1'):'var(--border)'};">
+        ${bars}
+        <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:var(--accent2);opacity:0.9;box-shadow:0 0 6px var(--accent2);z-index:10;pointer-events:none;"></div>
       </div>
     </div>`;
-  }).join('') || '<div style="color:var(--text-muted);font-family:Barlow Condensed;font-size:20px;padding:20px;">No scheduled shifts found for today.</div>';
-
-  rowsEl.innerHTML = rowsHTML;
+  }).join('');
 }
 
 // =============================================
 // WEEK VIEW
 // =============================================
-function getWeekStart(offset) {
-  const d = new Date(TODAY);
-  const day = d.getDay(); // 0=Sun
-  d.setDate(d.getDate() - day + (offset * 7));
-  d.setHours(0,0,0,0);
-  return d;
+function getWeekStart(off){
+  const d=new Date(TODAY);
+  d.setDate(d.getDate()-d.getDay()+off*7);
+  d.setHours(0,0,0,0); return d;
 }
+function prevWeek(){currentWeekOffset--;renderWeek();}
+function nextWeek(){currentWeekOffset++;renderWeek();}
 
-function prevWeek() { currentWeekOffset--; renderWeek(); }
-function nextWeek() { currentWeekOffset++; renderWeek(); }
+function renderWeek(){
+  const ws=getWeekStart(currentWeekOffset);
+  const we=new Date(ws); we.setDate(we.getDate()+6);
+  document.getElementById('week-title').textContent=
+    ws.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase()+' – '+
+    we.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
 
-function renderWeek() {
-  const weekStart = getWeekStart(currentWeekOffset);
-  const weekEnd = new Date(weekStart); weekEnd.setDate(weekEnd.getDate()+6);
-  document.getElementById('week-title').textContent =
-    weekStart.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase() + ' – ' +
-    weekEnd.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
-
-  const DAYS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  let html = DAYS.map(d=>`<div class="month-day-header">${d}</div>`).join('');
-
-  for (let i=0;i<7;i++) {
-    const d = new Date(weekStart); d.setDate(d.getDate()+i);
-    const isToday = d.toDateString() === TODAY.toDateString();
-    const shifts = getShiftsForDate(d.getFullYear(), d.getMonth(), d.getDate());
-    const evKey = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-    const ev = EVENTS[evKey];
-
-    html += `<div class="week-day-card ${isToday?'today':''}">
+  const DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  let html=DAYS.map(d=>`<div class="month-day-header">${d}</div>`).join('');
+  for(let i=0;i<7;i++){
+    const d=new Date(ws); d.setDate(d.getDate()+i);
+    const isT=d.toDateString()===TODAY.toDateString();
+    const shifts=getShiftsForDate(d.getFullYear(),d.getMonth(),d.getDate());
+    const ev=EVENTS[`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`];
+    html+=`<div class="week-day-card ${isT?'today':''}">
       <div class="week-day-header">
         <div class="week-day-name">${DAYS[d.getDay()]}</div>
         <div class="week-day-num">${d.getDate()}</div>
       </div>`;
-    if (ev) html += `<div class="week-event-tag">★ ${ev}</div>`;
-    html += `<div class="week-shifts">`;
-    shifts.forEach(s => {
-      html += `<div class="week-shift-item ${s.type}">
-        ${s.name}
-        <span class="shift-time">${fmtHour(((s.start%24)+24)%24)}–${fmtHour(((s.end%24)+24)%24)}</span>
+    if(ev)html+=`<div class="week-event-tag">★ ${ev}</div>`;
+    html+=`<div class="week-shifts">`;
+    shifts.forEach(s=>{
+      const c=getColor(s.name);
+      html+=`<div class="week-shift-item" style="background:${c.bg};border-left-color:${c.bd};color:${c.tx};">
+        ${s.name}<span class="shift-time">${fmtHour(((s.start%24)+24)%24)}–${fmtHour(((s.end%24)+24)%24)}</span>
       </div>`;
     });
-    html += `</div></div>`;
+    html+=`</div></div>`;
   }
-  document.getElementById('week-grid').innerHTML = html;
+  document.getElementById('week-grid').innerHTML=html;
 }
 
 // =============================================
 // MONTH VIEW
 // =============================================
-function prevMonth() { if(currentMonthIdx > 0) { currentMonthIdx--; renderMonth(); } }
-function nextMonth() { if(currentMonthIdx < MONTHS.length-1) { currentMonthIdx++; renderMonth(); } }
+function prevMonth(){if(currentMonthIdx>0){currentMonthIdx--;renderMonth();}}
+function nextMonth(){if(currentMonthIdx<MONTHS.length-1){currentMonthIdx++;renderMonth();}}
 
-function renderMonth() {
-  const mi = currentMonthIdx;
-  const mn = MONTH_NUMS[mi];
-  document.getElementById('month-title').textContent = `${MONTHS[mi].toUpperCase()} ${YEAR}`;
-
-  const firstDay = new Date(YEAR, mn, 1).getDay();
-  const daysInMonth = new Date(YEAR, mn+1, 0).getDate();
-
-  const DAYS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  let html = DAYS.map(d=>`<div class="month-day-header">${d}</div>`).join('');
-
-  // Empty cells
-  for (let i=0;i<firstDay;i++) html += `<div class="month-cell empty"></div>`;
-
-  for (let d=1;d<=daysInMonth;d++) {
-    const date = new Date(YEAR, mn, d);
-    const isToday = date.toDateString() === TODAY.toDateString();
-    const isPast = date < new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
-    const evKey = `${YEAR}-${mn+1}-${d}`;
-    const ev = EVENTS[evKey];
-    const shifts = getShiftsForDate(YEAR, mn, d);
-
-    html += `<div class="month-cell ${isToday?'today':''} ${isPast?'past':''}">
+function renderMonth(){
+  const mi=currentMonthIdx, mn=MONTH_NUMS[mi];
+  document.getElementById('month-title').textContent=`${MONTHS[mi].toUpperCase()} ${YEAR}`;
+  const firstDay=new Date(YEAR,mn,1).getDay();
+  const dim=new Date(YEAR,mn+1,0).getDate();
+  const DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  let html=DAYS.map(d=>`<div class="month-day-header">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++)html+=`<div class="month-cell empty"></div>`;
+  for(let d=1;d<=dim;d++){
+    const date=new Date(YEAR,mn,d);
+    const isT=date.toDateString()===TODAY.toDateString();
+    const isP=date<new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());
+    const ev=EVENTS[`${YEAR}-${mn+1}-${d}`];
+    const shifts=getShiftsForDate(YEAR,mn,d);
+    html+=`<div class="month-cell ${isT?'today':''} ${isP?'past':''}" onclick="openEditOverlay(${mi},${d})">
       <div class="month-num">${d}</div>`;
-    if (ev) html += `<div class="month-event-note">★ ${ev.slice(0,22)}</div>`;
-    shifts.slice(0,4).forEach(s => {
-      html += `<span class="month-event ${s.type}">${s.name} ${fmtHour(((s.start%24)+24)%24)}</span>`;
+    if(ev)html+=`<div class="month-event-note">★ ${ev.slice(0,22)}</div>`;
+    shifts.slice(0,4).forEach(s=>{
+      const c=getColor(s.name);
+      html+=`<span class="month-event" style="background:${c.bg};border-left-color:${c.bd};color:${c.tx};">${s.name} ${fmtHour(((s.start%24)+24)%24)}</span>`;
     });
-    if (shifts.length > 4) html += `<span class="month-event" style="color:var(--text-muted);">+${shifts.length-4} more</span>`;
-    html += `</div>`;
+    if(shifts.length>4)html+=`<span class="month-event" style="color:var(--text-muted);border-left-color:transparent;">+${shifts.length-4} more</span>`;
+    html+=`</div>`;
   }
-  document.getElementById('month-grid').innerHTML = html;
+  document.getElementById('month-grid').innerHTML=html;
+}
+
+// =============================================
+// MONTH CELL EDITOR
+// =============================================
+let editCtx={mi:null,d:null}, editEntries=[];
+
+function decimalToTimeStr(h){
+  if(h===null||h===undefined||isNaN(h))return'';
+  const b=((Math.floor(h)%24)+24)%24;
+  const hr=b===0?12:b>12?b-12:b;
+  return`${hr}${b<12?'a':'p'}`;
+}
+
+function rawToEntry(raw){
+  if(typeof raw==='object')return{...raw};
+  const p=parseShift(raw);
+  if(!p)return{name:raw,start:'',end:''};
+  return{name:p.name,start:decimalToTimeStr(p.start),end:decimalToTimeStr(p.end)};
+}
+
+function openEditOverlay(mi,d){
+  const mn=MONTH_NUMS[mi];
+  editCtx={mi,d};
+  editEntries=((RAW[mi]&&RAW[mi][d])?RAW[mi][d]:[]).map(rawToEntry);
+  document.getElementById('edit-overlay-title').textContent=new Date(YEAR,mn,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  document.getElementById('edit-overlay').classList.remove('hidden');
+  renderEditRows();
+}
+
+function closeEditOverlay(e){
+  if(e&&e.target!==document.getElementById('edit-overlay'))return;
+  document.getElementById('edit-overlay').classList.add('hidden');
+  editCtx={mi:null,d:null}; editEntries=[];
+}
+
+function renderEditRows(){
+  const c=document.getElementById('edit-overlay-shifts');
+  c.innerHTML=editEntries.map((e,i)=>`
+    <div class="month-edit-row">
+      <input class="editor-input" value="${e.name}" placeholder="Officer name" oninput="editEntries[${i}].name=this.value">
+      <input class="editor-input" value="${e.start}" placeholder="6a" oninput="editEntries[${i}].start=this.value">
+      <input class="editor-input" value="${e.end}" placeholder="6p" oninput="editEntries[${i}].end=this.value">
+      <button class="editor-del-btn" onclick="editDeleteRow(${i})">✕</button>
+    </div>`).join('')||`<div style="font-family:'Barlow Condensed';color:var(--text-muted);font-size:16px;padding:8px 0;">No shifts — add one below.</div>`;
+}
+
+function editDeleteRow(i){editEntries.splice(i,1);renderEditRows();}
+
+function editAddShift(){
+  editEntries.push({name:'',start:'6a',end:'6p'});
+  renderEditRows();
+  const c=document.getElementById('edit-overlay-shifts');
+  setTimeout(()=>c.scrollTop=c.scrollHeight,50);
+}
+
+function editSave(){
+  const{mi,d}=editCtx; if(mi===null)return;
+  if(!RAW[mi])RAW[mi]={};
+  RAW[mi][d]=editEntries.filter(e=>e.name.trim()).map(e=>`${e.name}(${e.start}-${e.end})`);
+  document.getElementById('edit-overlay').classList.add('hidden');
+  editCtx={mi:null,d:null}; editEntries=[];
+  renderMonth();
+  if(currentView==='day')renderDay();
+  if(currentView==='week')renderWeek();
 }
 
 // =============================================
 // INIT
 // =============================================
-currentMonthIdx = todayMonthIdx();
+currentMonthIdx=todayMonthIdx();
+buildLegend();
 setView('day');
-setInterval(() => { if(currentView==='day') renderDay(); }, 10000);
-
+setInterval(()=>{if(currentView==='day')renderDay();},10000);
 </script>
 </body>
 </html>
